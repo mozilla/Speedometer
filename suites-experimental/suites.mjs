@@ -296,6 +296,17 @@ export const ExperimentalSuites = freezeSuites([
         type: "remote",
     },
     {
+        name: "DocsEditor-Closure",
+        url: "suites-experimental/docseditor-closure/dist/index.html",
+        resources: "suites-experimental/docseditor-closure/dist/resources.txt",
+        tags: ["topsitebench", "experimental", "closure"],
+        // The pageless desktop editor with the outline next to the document,
+        // scaled into the frame.
+        viewport: { width: 1440, height: 815 },
+        async prepare() {},
+        type: "remote",
+    },
+    {
         name: "Responsive-Design",
         url: "suites-experimental/responsive-design/dist/index.html",
         resources: "suites-experimental/responsive-design/dist/resources.txt",
