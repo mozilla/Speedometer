@@ -1,6 +1,6 @@
 {
     "workload": "docseditor-closure",
-    "commit": "9b5d901d721f86a9742a055e6af2e35572cf107f",
+    "commit": "ac7f71b4cc4e2da7651071049b08985c8b71688f",
     "dirty": [],
     "built": true,
     "dist": "workloads/docseditor-closure/dist"

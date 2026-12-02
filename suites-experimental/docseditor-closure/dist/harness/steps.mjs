@@ -18,13 +18,16 @@ function inputTarget() {
     return inputFrame().contentDocument.querySelector("[contenteditable]");
 }
 
-function key(name, { meta = false, shift = false, alt = false, keyCode } = {}) {
+// Shortcuts use the platform's modifier, as a user's do: Cmd on macOS, Ctrl elsewhere.
+const MAC = /Mac|iPhone|iPad/.test(navigator.platform);
+
+function key(name, { mod = false, shift = false, alt = false, keyCode } = {}) {
     const target = inputTarget();
     const view = inputFrame().contentWindow;
     const code = keyCode ?? (name.length === 1 ? name.toUpperCase().charCodeAt(0) : KEY_CODES[name]);
-    const init = { key: name, keyCode: code, which: code, bubbles: true, cancelable: true, metaKey: meta, shiftKey: shift, altKey: alt };
+    const init = { key: name, keyCode: code, which: code, bubbles: true, cancelable: true, metaKey: mod && MAC, ctrlKey: mod && !MAC, shiftKey: shift, altKey: alt };
     target.dispatchEvent(new view.KeyboardEvent("keydown", init));
-    const printable = name.length === 1 && !meta;
+    const printable = name.length === 1 && !mod;
     if (printable || name === "Enter") {
         const charCode = printable ? name.charCodeAt(0) : 13;
         target.dispatchEvent(new view.KeyboardEvent("keypress", { ...init, keyCode: charCode, which: charCode, charCode }));
@@ -94,19 +97,19 @@ export const steps = [
         name: "FormatLine",
         run() {
             key("Home", { shift: true });
-            key("b", { meta: true });
-            key("i", { meta: true });
-            key("2", { meta: true, alt: true, keyCode: 50 });
-            key("0", { meta: true, alt: true, keyCode: 48 });
-            key("8", { meta: true, shift: true, keyCode: 56 });
+            key("b", { mod: true });
+            key("i", { mod: true });
+            key("2", { mod: true, alt: true, keyCode: 50 });
+            key("0", { mod: true, alt: true, keyCode: 48 });
+            key("8", { mod: true, shift: true, keyCode: 56 });
         },
     },
     {
         name: "UndoRedo",
         run() {
-            key("z", { meta: true });
-            key("z", { meta: true });
-            key("z", { meta: true, shift: true });
+            key("z", { mod: true });
+            key("z", { mod: true });
+            key("z", { mod: true, shift: true });
         },
     },
     {
@@ -129,7 +132,7 @@ export const steps = [
     {
         name: "FindInDocument",
         run() {
-            key("f", { meta: true });
+            key("f", { mod: true });
             const input = findInput();
             for (const character of FIND_QUERY) {
                 input.value += character;
@@ -152,9 +155,9 @@ export const steps = [
     {
         name: "ReflowDocument",
         run() {
-            key("a", { meta: true });
-            key(".", { meta: true, shift: true, keyCode: 190 });
-            key("z", { meta: true });
+            key("a", { mod: true });
+            key(".", { mod: true, shift: true, keyCode: 190 });
+            key("z", { mod: true });
         },
     },
     {
