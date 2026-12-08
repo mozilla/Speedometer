@@ -1,0 +1,39 @@
+import { resolve } from "path";
+import { defineConfig } from "vite";
+import { generateResourcesFile } from "../../resources/shared/generate-resources.mjs";
+
+// The suite entry declares a resources.txt, which tests/unittests/suites.mjs
+// validates, so emit it once the bundle (including the worker) is on disk.
+function resourcesManifest() {
+    return {
+        name: "graphing-calculator-resources-manifest",
+        closeBundle() {
+            generateResourcesFile(resolve(__dirname, "dist"));
+        },
+    };
+}
+
+const output = {
+    entryFileNames: "assets/[name].js",
+    chunkFileNames: "assets/[name].js",
+    assetFileNames: "assets/[name].[ext]",
+};
+
+export default defineConfig({
+    // Since this will be loaded from the project root.
+    base: "./",
+    plugins: [resourcesManifest()],
+    worker: {
+        format: "es",
+        rollupOptions: { output },
+    },
+    build: {
+        modulePreload: { polyfill: false },
+        minify: false,
+        sourcemap: true,
+        rollupOptions: {
+            input: { index: resolve(__dirname, "index.html") },
+            output,
+        },
+    },
+});

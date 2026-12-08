@@ -1,0 +1,20 @@
+// The graph every iteration starts from: four sliders and a mix of explicit,
+// implicit, polar and list-driven expressions that read them.
+export const INITIAL_GRAPH = [
+    "a=1",
+    "b=1",
+    "c=1",
+    "d=1",
+    "y=a*sin(bx)+c*cos(dx)",
+    "sin(xy)=cos(x)+0.2a",
+    "r=2+sin(5theta)*b",
+    "x^2/9+y^2/4=c",
+    "L=[1...200]",
+    "(cos(Ld/10)L/20,sin(Ld/10)L/20)",
+    "f(x)=e^(-x^2/a)",
+    "y=f(x-2)*b",
+    "y=f(x+3)-c",
+    "q=2a+b/3",
+    "L*d/100",
+    "",
+];

@@ -1,0 +1,575 @@
+:root {
+    --panel-width: 40%;
+    --row-border: #e3e3e3;
+    --accent: #0f7b8a;
+    --text: #1d1d1f;
+    --muted: #7a7a7a;
+    --math-font: "Times New Roman", "STIX Two Math", Times, serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 40px;
+    padding: 0 14px;
+    border-bottom: 1px solid #dcdfe4;
+    background: #f4f1ea;
+    color: #3a3326;
+    flex: none;
+}
+
+.brand {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.doc-title {
+    color: #7d735f;
+    font-size: 14px;
+}
+
+.workspace {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Expression panel */
+.expr-panel {
+    display: flex;
+    flex-direction: column;
+    width: var(--panel-width);
+    min-width: 260px;
+    border-right: 1px solid #bdbdbd;
+    background: #fff;
+    z-index: 1;
+}
+
+.expr-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 8px;
+    background: linear-gradient(#fafafa, #ededed);
+    border-bottom: 1px solid #d2d2d2;
+}
+
+.toolbar-button {
+    width: 30px;
+    height: 28px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: none;
+    font-size: 18px;
+    color: #444;
+    cursor: pointer;
+}
+
+.toolbar-button:hover:not([disabled]) {
+    border-color: #c8c8c8;
+    background: #fff;
+}
+
+.toolbar-button[disabled] {
+    color: #bbb;
+    cursor: default;
+}
+
+.expr-count {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.expr-list {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.expr-row {
+    position: relative;
+    display: flex;
+    min-height: 56px;
+    border-bottom: 1px solid var(--row-border);
+    background: #fff;
+}
+
+.expr-row.is-selected {
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.expr-row.is-input {
+    background: #f6f9fd;
+}
+
+.expr-row.is-output {
+    background: #fbf8f2;
+}
+
+.expr-row.is-input .expr-index::after,
+.expr-row.is-output .expr-index::after {
+    content: "";
+    display: block;
+    width: 6px;
+    height: 6px;
+    margin: 2px auto 0;
+    border-radius: 50%;
+    background: var(--row-color);
+}
+
+.expr-row.is-hidden .math-root {
+    opacity: 0.55;
+}
+
+.expr-gutter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 46px;
+    padding: 6px 0;
+    background: #f2f2f2;
+    flex: none;
+}
+
+.expr-gutter.is-selected {
+    background: var(--accent);
+    color: #fff;
+}
+
+.expr-index {
+    align-self: flex-start;
+    padding-left: 4px;
+    font-size: 11px;
+    color: inherit;
+}
+
+.expr-icon,
+.expr-play {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.expr-icon:empty {
+    display: none;
+}
+
+.icon-svg {
+    width: 24px;
+    height: 24px;
+}
+
+.expr-play {
+    width: 26px;
+    height: 26px;
+    border: 1px solid #bcbcbc;
+    background: #fff;
+    font-size: 10px;
+    color: #555;
+}
+
+.expr-play.is-playing {
+    background: #555;
+    color: #fff;
+}
+
+.expr-main {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 6px 8px 10px;
+}
+
+.expr-delete {
+    align-self: flex-start;
+    width: 28px;
+    height: 28px;
+    margin: 8px 6px 0 0;
+    border: none;
+    background: none;
+    color: #9a9a9a;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+}
+
+.expr-row:hover .expr-delete,
+.expr-row.is-selected .expr-delete {
+    opacity: 1;
+}
+
+.expr-error {
+    margin-top: 4px;
+    padding: 3px 6px;
+    border-radius: 4px;
+    background: #fdecea;
+    color: #9d2a1c;
+    font-size: 12px;
+}
+
+.expr-usage {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+    color: #777;
+    font-size: 11px;
+}
+
+/* Math field and typesetting */
+.math-field {
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    min-height: 32px;
+    padding: 4px 2px;
+    font-family: var(--math-font);
+    font-size: 20px;
+    line-height: 1.25;
+    cursor: text;
+}
+
+.math-field.is-empty::before {
+    content: "";
+    display: inline-block;
+    width: 1px;
+}
+
+.math-input {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    resize: none;
+    border: 0;
+    padding: 0;
+}
+
+.math-root {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+}
+
+.math-cursor {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    width: 0;
+    border-left: 1.5px solid #111;
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.mi {
+    font-style: italic;
+    padding: 0 0.03em;
+}
+
+.mi-greek {
+    font-style: normal;
+}
+
+.mi-fn {
+    padding-right: 0;
+}
+
+.mn {
+    padding: 0 0.02em;
+}
+
+.mop {
+    padding: 0 0.12em 0 0.08em;
+    font-style: normal;
+}
+
+.mo {
+    padding: 0 0.08em;
+}
+
+.mo-bin {
+    padding: 0 0.22em;
+}
+
+.mo-rel {
+    padding: 0 0.3em;
+}
+
+.mpunct {
+    padding-right: 0.22em;
+}
+
+.mbracket {
+    display: inline-flex;
+    align-items: center;
+}
+
+.mbracket-body {
+    display: inline-flex;
+    align-items: center;
+}
+
+.mparen {
+    display: inline-block;
+    transform-origin: center;
+    padding: 0 0.05em;
+    font-weight: 300;
+}
+
+.mbracket-square .mparen {
+    font-weight: 400;
+}
+
+.mfrac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 0.12em;
+    font-size: 0.86em;
+}
+
+.mfrac-num,
+.mfrac-den {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 0.15em;
+}
+
+.mfrac-num {
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 0.05em;
+}
+
+.mfrac-den {
+    padding-top: 0.05em;
+}
+
+.mbase {
+    display: inline-flex;
+    align-items: center;
+}
+
+.msup {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.72em;
+    vertical-align: 0.65em;
+    margin-left: 0.04em;
+}
+
+.msqrt {
+    display: inline-flex;
+    align-items: stretch;
+}
+
+.mradical {
+    display: inline-block;
+    transform-origin: bottom;
+}
+
+.mradicand {
+    display: inline-flex;
+    align-items: center;
+    border-top: 1px solid currentColor;
+    padding: 0.05em 0.1em 0;
+}
+
+/* Slider */
+.expr-slider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.expr-slider[hidden],
+.expr-eval[hidden],
+.expr-list-preview[hidden],
+.expr-error[hidden],
+.expr-usage[hidden],
+.list-chip[hidden],
+.expr-play[hidden],
+.math-cursor[hidden] {
+    display: none;
+}
+
+.slider-bound {
+    font-family: var(--math-font);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.slider-track {
+    position: relative;
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: #d7d7d7;
+    cursor: pointer;
+}
+
+.slider-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 2px;
+    background: var(--row-color);
+    opacity: 0.6;
+}
+
+.slider-thumb {
+    position: absolute;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border-radius: 50%;
+    background: var(--row-color);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--row-color) 25%, transparent);
+}
+
+/* Evaluations and list previews */
+.expr-eval {
+    margin-top: 4px;
+    font-family: var(--math-font);
+    font-size: 17px;
+    text-align: right;
+    color: #333;
+}
+
+.expr-list-preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.list-chip {
+    min-width: 22px;
+    padding: 1px 5px;
+    border: 1px solid #d5d5d5;
+    border-radius: 4px;
+    background: #fafafa;
+    font-family: var(--math-font);
+    font-size: 14px;
+    text-align: center;
+}
+
+.list-more {
+    color: var(--accent);
+    font-size: 12px;
+    text-decoration: underline;
+}
+
+/* Graph */
+.graph-paper {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+}
+
+.graph-paper.is-panning {
+    cursor: grabbing;
+}
+
+.graph-canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+}
+
+.graph-overlay {
+    pointer-events: none;
+}
+
+.graph-controls {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.graph-button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #c9c9c9;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.92);
+    font-size: 20px;
+    color: #333;
+    cursor: pointer;
+}
+
+.graph-readout {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.graph-trace {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 2px 7px;
+    border: 1px solid var(--trace-color, #333);
+    border-radius: 4px;
+    background: #fff;
+    color: #222;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.graph-trace[hidden] {
+    display: none;
+}

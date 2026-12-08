@@ -79,6 +79,47 @@ function getNumberOfCommentPages() {
     return Math.max(1, Math.round(getNumberOfItemsToAdd() / 34));
 }
 
+// Resolves once the workload has fired `name` `count` times. Page has no
+// removeEventListener, so each one-shot listener registers the next.
+function waitForAppEvents(page, name, count) {
+    return new Promise((resolve) => {
+        let seen = 0;
+        const listen = () =>
+            page.addEventListener(
+                name,
+                () => {
+                    if (++seen === count)
+                        resolve();
+                    else
+                        listen();
+                },
+                { once: true }
+            );
+        listen();
+    });
+}
+
+const GRAPH_SETTLED = "graph-settled";
+
+function scaledGraphCount(base) {
+    return Math.max(1, Math.round((base * getNumberOfItemsToAdd()) / 100));
+}
+
+const GRAPH_EXPRESSIONS_TO_TYPE = ["y=k*x^2-m*x+1", "y=sqrt(abs(x))*sin(c*x)", "x^2+y^2=d+sin(3x)", "y=x^3/(x^2-a)", "r=1+b*cos(4theta)", "y=tan(x/a)", "sin(x)+sin(y)=c/2"];
+
+// Terms appended to f(x) = e^(-x^2/a) in EditSharedFunction.
+const GRAPH_FUNCTION_TERMS = ["*cos(3x)", "+sin(7x)/(1+x^2)", "-x/8"];
+
+// One key at a time into the selected row; each key is evaluated and drawn
+// before the next, as when a person types.
+async function typeIntoGraph(page, text) {
+    for (const key of text) {
+        const settled = waitForAppEvent(page, GRAPH_SETTLED);
+        page.querySelector(".expr-row.is-selected .math-input").dispatchKeyEvent("keydown", key.charCodeAt(0), key);
+        await settled;
+    }
+}
+
 export const ExperimentalSuites = freezeSuites([
     {
         name: "TodoMVC-LocalStorage",
@@ -983,6 +1024,117 @@ export const ExperimentalSuites = freezeSuites([
                     page.layout();
                     button.click();
                     await commitPendingUpdates();
+                }
+            }),
+        ],
+    },
+    {
+        name: "GraphingCalculator-VanillaJS",
+        url: "suites-experimental/graphing-calculator/dist/index.html",
+        resources: "suites-experimental/graphing-calculator/dist/resources.txt",
+        tags: ["experimental", "graphing-calculator", "canvas", "worker", "vanillajs"],
+        type: "async",
+        async prepare(page) {
+            await page.waitForElement("#app[data-ready]");
+        },
+        tests: [
+            // Enter on a row with undefined names adds sliders for them, so the
+            // first expression also grows the list.
+            new BenchmarkTestStep("TypeExpressions", async (page) => {
+                const count = scaledGraphCount(GRAPH_EXPRESSIONS_TO_TYPE.length);
+                for (let i = 0; i < count; i++) {
+                    await typeIntoGraph(page, GRAPH_EXPRESSIONS_TO_TYPE[i % GRAPH_EXPRESSIONS_TO_TYPE.length]);
+                    const settled = waitForAppEvent(page, GRAPH_SETTLED);
+                    page.querySelector(".expr-row.is-selected .math-input").enter("keydown");
+                    await settled;
+                }
+            }),
+            // Two curves call f(x), so each key resamples both of them.
+            new BenchmarkTestStep("EditSharedFunction", async (page) => {
+                const field = page.querySelectorAll(".expr-row .math-field")[10];
+                field.dispatchMouseEvent("mousedown", 40, 10);
+                for (let i = 0; i < 4; i++) {
+                    const settled = waitForAppEvent(page, GRAPH_SETTLED);
+                    page.querySelector(".expr-row.is-selected .math-input").dispatchKeyEvent("keydown", 8, "Backspace");
+                    await settled;
+                }
+                await typeIntoGraph(page, "2/a)");
+                const terms = scaledGraphCount(GRAPH_FUNCTION_TERMS.length);
+                for (let i = 0; i < terms; i++)
+                    await typeIntoGraph(page, GRAPH_FUNCTION_TERMS[i % GRAPH_FUNCTION_TERMS.length]);
+            }),
+            new BenchmarkTestStep("DragSlider", async (page) => {
+                const track = page.querySelector(".expr-row .slider-track");
+                const moves = scaledGraphCount(40);
+                let settled = waitForAppEvent(page, GRAPH_SETTLED);
+                track.dispatchMouseEvent("mousedown", 80, 2);
+                await settled;
+                for (let i = 0; i < moves; i++) {
+                    settled = waitForAppEvent(page, GRAPH_SETTLED);
+                    track.dispatchMouseEvent("mousemove", 80 + 60 * Math.sin((i + 1) / 6), 2);
+                    await settled;
+                }
+                track.dispatchMouseEvent("mouseup", 80, 2);
+            }),
+            new BenchmarkTestStep("ZoomGraph", async (page) => {
+                const graph = page.querySelector(".graph-paper");
+                const steps = scaledGraphCount(30);
+                for (let i = 0; i < steps; i++) {
+                    const settled = waitForAppEvent(page, GRAPH_SETTLED);
+                    graph.dispatchEvent("wheel", { bubbles: true, cancelable: true, clientX: 560, clientY: 300, deltaY: i < steps / 2 ? -80 : 80 }, WheelEvent);
+                    await settled;
+                }
+            }),
+            new BenchmarkTestStep("PanAndHoverGraph", async (page) => {
+                const canvas = page.querySelector(".graph-canvas");
+                const moves = scaledGraphCount(30);
+                let x = 200;
+                let y = 200;
+                canvas.dispatchMouseEvent("mousedown", x, y);
+                for (let i = 0; i < moves; i++) {
+                    x += 6;
+                    y += i < moves / 2 ? 4 : -4;
+                    const settled = waitForAppEvent(page, GRAPH_SETTLED);
+                    canvas.dispatchMouseEvent("mousemove", x, y);
+                    await settled;
+                }
+                canvas.dispatchMouseEvent("mouseup", x, y);
+                // Then hover along the curves: each move finds the nearest
+                // curve point and moves the marker and coordinate label.
+                const hovers = scaledGraphCount(120);
+                for (let i = 0; i < hovers; i++)
+                    canvas.dispatchMouseEvent("mousemove", 40 + (400 * i) / hovers, 200 + 60 * Math.sin(i / 10));
+                canvas.dispatchMouseEvent("mouseleave", 0, 0);
+            }),
+            new BenchmarkTestStep("PlaySliderAnimation", async (page) => {
+                const frames = waitForAppEvents(page, GRAPH_SETTLED, scaledGraphCount(40));
+                page.querySelector('[aria-label="Animate d"]').click();
+                await frames;
+                const stopped = waitForAppEvent(page, "graph-animation-stopped");
+                page.querySelector('[aria-label="Stop d"]').click();
+                await stopped;
+            }),
+            // Hides curves, deletes rows, then undoes every one of those changes.
+            new BenchmarkTestStep("HideDeleteAndUndo", async (page) => {
+                const plotted = '.expr-row:is([data-kind="explicit-x"], [data-kind="polar"], [data-kind="implicit"], [data-kind="point-list"]) .expr-icon';
+                const icons = page.querySelectorAll(plotted);
+                const hides = Math.min(icons.length, scaledGraphCount(8));
+                for (const icon of icons.slice(0, hides)) {
+                    const settled = waitForAppEvent(page, GRAPH_SETTLED);
+                    icon.click();
+                    await settled;
+                }
+                const deletes = Math.min(page.querySelectorAll(".expr-row").length - 5, scaledGraphCount(6));
+                for (let i = 0; i < deletes; i++) {
+                    const settled = waitForAppEvent(page, GRAPH_SETTLED);
+                    page.querySelectorAll(".expr-row .expr-delete")[4].click();
+                    await settled;
+                }
+                const undo = page.querySelector('[aria-label="Undo"]');
+                for (let i = 0; i < hides + deletes; i++) {
+                    const settled = waitForAppEvent(page, GRAPH_SETTLED);
+                    undo.click();
+                    await settled;
                 }
             }),
         ],
