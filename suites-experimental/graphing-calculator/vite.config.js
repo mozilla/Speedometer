@@ -29,7 +29,7 @@ export default defineConfig({
     },
     build: {
         modulePreload: { polyfill: false },
-        minify: false,
+        minify: "esbuild",
         sourcemap: true,
         rollupOptions: {
             input: { index: resolve(__dirname, "index.html") },

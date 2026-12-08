@@ -92,8 +92,8 @@ The app is plain JavaScript built with Vite, which is the only dependency
 It can be previewed during development with `npm run dev`. To update the
 files run in the harness, run `npm install --ignore-scripts` and then
 `npm run build`. This regenerates the committed `dist/` directory and its
-`resources.txt`. The build is not minified, and it keeps source maps, so
-profiles stay readable.
+`resources.txt`. The build is minified like production code, and it keeps
+source maps so profiles can be mapped back to the source.
 
 The built workload can be loaded within the harness at e.g.
 `http://localhost:8080/?developerMode&suites=GraphingCalculator-VanillaJS`,
