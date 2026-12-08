@@ -7,7 +7,14 @@ export const BUILTINS = new Set(["arcsin", "arccos", "arctan", "sinh", "cosh", "
 export const GREEK = { theta: "θ", pi: "π", phi: "φ", tau: "τ", alpha: "α", beta: "β" };
 
 // Longest first, so "arcsin" wins over "sin" and "theta" over "t".
-const WORDS = [...BUILTINS, ...Object.keys(GREEK)].sort((a, b) => b.length - a.length);
+// Known names grouped by first letter, longest first, so a letter is only
+// checked against the names that could start there.
+const WORDS_BY_LETTER = new Map();
+for (const word of [...BUILTINS, ...Object.keys(GREEK)].sort((a, b) => b.length - a.length)) {
+    if (!WORDS_BY_LETTER.has(word[0]))
+        WORDS_BY_LETTER.set(word[0], []);
+    WORDS_BY_LETTER.get(word[0]).push(word);
+}
 
 export class ParseError extends Error {
     constructor(message, pos) {
@@ -60,7 +67,7 @@ export function tokenize(src) {
             // handwritten math; only known names stay whole.
             let k = 0;
             while (k < word.length) {
-                const name = WORDS.find((w) => word.startsWith(w, k));
+                const name = WORDS_BY_LETTER.get(word[k])?.find((w) => word.startsWith(w, k));
                 if (name) {
                     tokens.push({ type: BUILTINS.has(name) ? "fn" : "ident", value: GREEK[name] ?? name, pos: i + k });
                     k += name.length;

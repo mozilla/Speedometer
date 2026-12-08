@@ -105,7 +105,7 @@ function scaledGraphCount(base) {
     return Math.max(1, Math.round((base * getNumberOfItemsToAdd()) / 100));
 }
 
-const GRAPH_EXPRESSIONS_TO_TYPE = ["y=k*x^2-m*x+1", "y=sqrt(abs(x))*sin(c*x)", "x^2+y^2=d+sin(3x)", "y=x^3/(x^2-a)", "r=1+b*cos(4theta)", "y=tan(x/a)", "sin(x)+sin(y)=c/2"];
+const GRAPH_EXPRESSIONS_TO_TYPE = ["y=k*x^2-m*x+1", "y=sqrt(abs(x))*sin(c*x)", "x^2+y^2=d+sin(3x)", "y=x^3/(x^2-a)", "r=1+b*cos(4theta)", "y=tan(x/a)", "x=c*sin(2y)+y^2/4"];
 
 // Terms appended to f(x) = e^(-x^2/a) in EditSharedFunction.
 const GRAPH_FUNCTION_TERMS = ["*cos(3x)", "+sin(7x)/(1+x^2)", "-x/8"];
