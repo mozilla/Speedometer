@@ -1275,7 +1275,7 @@ export const ExperimentalSuites = freezeSuites([
         name: "DiscussionForum-Lit",
         url: "suites-experimental/discussion-forum/dist/index.html",
         resources: "suites-experimental/discussion-forum/dist/resources.txt",
-        tags: ["experimental", "discussion-forum", "webcomponents", "lit"],
+        tags: ["sp4", "experimental", "discussion-forum", "webcomponents", "lit"],
         type: "async",
         async prepare(page) {
             await page.waitForElement("tl-app[data-ready]");
