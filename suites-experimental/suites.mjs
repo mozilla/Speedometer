@@ -486,7 +486,7 @@ export const ExperimentalSuites = freezeSuites([
         name: "PDFViewer-PDFjs",
         url: "suites-experimental/pdf-viewer/dist/index.html",
         resources: "suites-experimental/pdf-viewer/dist/resources.txt",
-        tags: ["sp4", "pdf", "experimental"],
+        tags: ["sp4", "sp4-proposed", "pdf", "experimental"],
         async prepare() {},
         type: "remote",
     },
@@ -494,7 +494,7 @@ export const ExperimentalSuites = freezeSuites([
         name: "Responsive-Design",
         url: "suites-experimental/responsive-design/dist/index.html",
         resources: "suites-experimental/responsive-design/dist/resources.txt",
-        tags: ["sp4", "responsive-design", "webcomponents", "experimental"],
+        tags: ["sp4", "sp4-proposed", "responsive-design", "webcomponents", "experimental"],
         type: "async",
         async prepare(page) {
             await page.waitForElement("cooking-app");
@@ -608,7 +608,7 @@ export const ExperimentalSuites = freezeSuites([
         name: "Terminal-Xterm",
         url: "suites-experimental/terminal-xterm/dist/index.html",
         resources: "suites-experimental/terminal-xterm/dist/resources.txt",
-        tags: ["sp4", "terminal", "xterm", "experimental"],
+        tags: ["sp4", "sp4-proposed", "terminal", "xterm", "experimental"],
         type: "async",
         async prepare(page) {
             await page.waitForElement('#terminal-container[data-fonts-ready="true"]');
@@ -673,7 +673,7 @@ export const ExperimentalSuites = freezeSuites([
     {
         name: "Timeline-Mithril",
         url: "suites-experimental/timeline/dist/index.html",
-        tags: ["sp4", "experimental", "timeline", "mithril"],
+        tags: ["sp4", "sp4-proposed", "experimental", "timeline", "mithril"],
         async prepare(page) {
             await page.waitForElement("#app-container");
         },
@@ -755,7 +755,7 @@ export const ExperimentalSuites = freezeSuites([
         name: "ChatRoom-React",
         url: "suites-experimental/chat-room/dist/index.html",
         resources: "suites-experimental/chat-room/dist/resources.txt",
-        tags: ["sp4", "chat-room", "experimental"],
+        tags: ["sp4", "sp4-proposed", "chat-room", "experimental"],
         type: "async",
         async prepare(page) {
             await page.waitForElement(".room-list-item");
@@ -791,7 +791,7 @@ export const ExperimentalSuites = freezeSuites([
         // a message hides the folder list, closing it brings it back.
         url: "suites-experimental/stormbox-react/dist/index.html?animations=off",
         resources: "suites-experimental/stormbox-react/dist/resources.txt",
-        tags: ["sp4", "experimental", "react", "webmail"],
+        tags: ["sp4", "sp4-proposed", "experimental", "react", "webmail"],
         type: "async",
         async prepare(page) {
             await page.waitForElement(".msg-list__items li");
@@ -987,7 +987,7 @@ export const ExperimentalSuites = freezeSuites([
         name: "SocialNetwork-React",
         url: "suites-experimental/social-network/dist/index.html",
         resources: "suites-experimental/social-network/dist/resources.txt",
-        tags: ["sp4", "social-network", "experimental"],
+        tags: ["sp4", "sp4-proposed", "social-network", "experimental"],
         type: "async",
         async prepare(page) {
             await page.waitForElement('.home[data-feed-status="ready"]');
@@ -1150,7 +1150,7 @@ export const ExperimentalSuites = freezeSuites([
         name: "Tools-GPS-Tracks-Angular",
         url: "suites-experimental/tools-gps-tracks-angular/dist/index.html",
         resources: "suites-experimental/tools-gps-tracks-angular/dist/resources.txt",
-        tags: ["sp4", "experimental", "charts", "gpx"],
+        tags: ["sp4", "sp4-proposed", "experimental", "charts", "gpx"],
         type: "async",
         async prepare(page) {
             await page.waitForElement("#app-is-ready");
@@ -1218,7 +1218,7 @@ export const ExperimentalSuites = freezeSuites([
         name: "ChatStream-Octane",
         url: "suites-experimental/chat-stream/dist/octane/index.html",
         resources: "suites-experimental/chat-stream/dist/octane/resources.txt",
-        tags: ["sp4", "experimental", "octane", "chat-stream"],
+        tags: ["sp4", "sp4-proposed", "experimental", "octane", "chat-stream"],
         type: "async",
         async prepare(page) {
             await page.waitForElement(".conversation-item");
@@ -1234,7 +1234,7 @@ export const ExperimentalSuites = freezeSuites([
         name: "Finance-SvelteKit",
         url: "suites-experimental/finance/dist/index.html",
         resources: "suites-experimental/finance/dist/resources.txt",
-        tags: ["sp4", "finance", "svelte", "experimental"],
+        tags: ["sp4", "sp4-proposed", "finance", "svelte", "experimental"],
         type: "async",
         async prepare(page) {
             await page.waitForElement("html[data-ready-page='home']");
@@ -1275,7 +1275,7 @@ export const ExperimentalSuites = freezeSuites([
         name: "DiscussionForum-Lit",
         url: "suites-experimental/discussion-forum/dist/index.html",
         resources: "suites-experimental/discussion-forum/dist/resources.txt",
-        tags: ["sp4", "experimental", "discussion-forum", "webcomponents", "lit"],
+        tags: ["sp4", "sp4-proposed", "experimental", "discussion-forum", "webcomponents", "lit"],
         type: "async",
         async prepare(page) {
             await page.waitForElement("tl-app[data-ready]");

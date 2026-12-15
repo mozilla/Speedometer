@@ -801,7 +801,7 @@ export const DefaultSuites = freezeSuites([
         name: "NewsSite-Next",
         url: "suites/newssite/news-next/dist/index.html",
         resources: "suites/newssite/news-next/dist/resources.txt",
-        tags: ["default", "newssite", "language"],
+        tags: ["default", "sp4-proposed", "newssite", "language"],
         async prepare(page) {
             await page.waitForElement("#navbar-dropdown-toggle");
         },
@@ -842,7 +842,7 @@ export const DefaultSuites = freezeSuites([
         name: "NewsSite-Nuxt",
         url: "suites/newssite/news-nuxt/dist/index.html",
         resources: "suites/newssite/news-nuxt/dist/resources.txt",
-        tags: ["default", "newssite"],
+        tags: ["default", "sp4-proposed", "newssite"],
         async prepare(page) {
             await page.waitForElement("#navbar-dropdown-toggle");
         },
@@ -883,7 +883,7 @@ export const DefaultSuites = freezeSuites([
         name: "Editor-CodeMirror",
         url: "suites/editors/dist/codemirror.html",
         resources: "suites/editors/dist/resources.txt",
-        tags: ["default", "editor"],
+        tags: ["default", "sp4-proposed", "editor"],
         async prepare(page) {},
         tests: [
             new BenchmarkTestStep("Long", (page) => {
@@ -902,7 +902,7 @@ export const DefaultSuites = freezeSuites([
         name: "Editor-TipTap",
         url: "suites/editors/dist/tiptap.html",
         resources: "suites/editors/dist/resources.txt",
-        tags: ["default", "editor"],
+        tags: ["default", "sp4-proposed", "editor"],
         async prepare(page) {},
         tests: [
             new BenchmarkTestStep("Long", (page) => {
@@ -921,7 +921,7 @@ export const DefaultSuites = freezeSuites([
         name: "Charts-observable-plot",
         url: "suites/charts/dist/observable-plot.html",
         resources: "suites/charts/dist/resources.txt",
-        tags: ["default", "chart"],
+        tags: ["default", "sp4-proposed", "chart"],
         async prepare(page) {},
         tests: [
             new BenchmarkTestStep("Stacked by 6", (page) => {
@@ -948,7 +948,7 @@ export const DefaultSuites = freezeSuites([
         name: "Charts-chartjs",
         url: "suites/charts/dist/chartjs.html",
         resources: "suites/charts/dist/resources.txt",
-        tags: ["default", "chart"],
+        tags: ["default", "sp4-proposed", "chart"],
         async prepare(page) {},
         tests: [
             new BenchmarkTestStep("Draw scatter", (page) => {
@@ -968,7 +968,7 @@ export const DefaultSuites = freezeSuites([
         name: "React-Stockcharts-SVG",
         url: "suites/react-stockcharts/build/index.html?type=svg",
         resources: "suites/react-stockcharts/build/resources.txt",
-        tags: ["default", "chart", "svg"],
+        tags: ["default", "sp4-proposed", "chart", "svg"],
         async prepare(page) {
             await page.waitForElement("#render");
         },
@@ -1007,7 +1007,7 @@ export const DefaultSuites = freezeSuites([
     {
         name: "Perf-Dashboard",
         url: "suites/perf.webkit.org/public/v3/index.html#/charts/?since=1678991819934&paneList=((55-1974-null-null-(5-2.5-500)))",
-        tags: ["default", "chart", "webcomponents"],
+        tags: ["default", "sp4-proposed", "chart", "webcomponents"],
         async prepare(page) {
             await page.waitForElement("#app-is-ready");
             page.call("startTest");
