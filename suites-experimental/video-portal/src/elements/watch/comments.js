@@ -16,43 +16,54 @@ Polymer({
             :host {
                 display: flex;
                 align-items: center;
-                gap: 4px;
+                gap: 2px;
                 margin-top: 4px;
-                margin-left: -8px;
+                margin-left: -6px;
             }
             .count {
-                font-size: 1.2rem;
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: var(--vp-text-primary);
+                min-width: 14px;
+                text-align: center;
+                font-variant-numeric: tabular-nums;
+            }
+            .button.icon-only {
                 color: var(--vp-text-secondary);
-                margin-right: 8px;
-                min-width: 8px;
             }
             .button[aria-pressed="true"] {
-                color: var(--vp-text-primary);
+                color: var(--vp-accent);
             }
             .heart {
                 position: relative;
-                width: 32px;
-                height: 32px;
-                display: flex;
+                display: inline-flex;
                 align-items: center;
-                justify-content: center;
+                gap: 4px;
+                height: 22px;
+                margin: 0 6px;
+                padding: 0 8px 0 2px;
+                border-radius: 11px;
+                background: var(--vp-accent-soft);
+                color: var(--vp-accent);
+                font-size: 1.1rem;
+                font-weight: 700;
             }
             .heart img {
                 width: 18px;
                 height: 18px;
-                border-radius: 50%;
+                border-radius: 30%;
             }
             .heart vp-icon {
-                position: absolute;
-                right: 2px;
-                bottom: 2px;
                 --vp-icon-size: 12px;
                 color: var(--vp-accent);
             }
+            .button.text {
+                color: var(--vp-text-secondary);
+            }
         </style>
-        <button class="button icon-only small" aria-pressed$="[[_bool(entity.liked)]]" aria-label$="[[_likeLabel(entity.likes)]]" on-click="_like"><vp-icon class="icon" icon="like"></vp-icon></button>
+        <button class="button icon-only small" aria-pressed$="[[_bool(entity.liked)]]" aria-label$="[[_likeLabel(entity.likes)]]" on-click="_like"><vp-icon class="icon" icon="voteUp"></vp-icon></button>
         <span class="count">[[_count(entity.likes)]]</span>
-        <button class="button icon-only small" aria-pressed$="[[_bool(entity.disliked)]]" aria-label$="[[msg('COMMENT_DISLIKE_A11Y')]]" on-click="_dislike"><vp-icon class="icon" icon="dislike"></vp-icon></button>
+        <button class="button icon-only small" aria-pressed$="[[_bool(entity.disliked)]]" aria-label$="[[msg('COMMENT_DISLIKE_A11Y')]]" on-click="_dislike"><vp-icon class="icon" icon="voteDown"></vp-icon></button>
         <span class="heart" title$="[[_heartLabel(ownerName)]]" hidden$="[[!_showHeart(hearted)]]"><img src$="[[_heartAvatar(hearted, ownerAvatar)]]" alt="" /><vp-icon icon="heart"></vp-icon></span>
         <button class="button text small" style="color: var(--vp-text-primary)">[[msg('REPLY')]]</button>
     `,
@@ -99,55 +110,59 @@ Polymer({
         <style include="vp-shared-styles">
             :host {
                 display: block;
-                margin-bottom: 16px;
+                margin-bottom: 14px;
             }
             .comment {
                 display: flex;
-                gap: 16px;
+                gap: 12px;
             }
             vp-avatar {
-                --vp-avatar-size: 40px;
+                --vp-avatar-size: 36px;
             }
             :host([is-reply]) vp-avatar {
                 --vp-avatar-size: 24px;
             }
             .pinned {
-                display: flex;
+                display: inline-flex;
                 align-items: center;
                 gap: 4px;
-                margin-bottom: 2px;
-                font-size: 1.2rem;
-                color: var(--vp-text-secondary);
+                margin-bottom: 4px;
+                padding: 1px 8px 1px 4px;
+                border-radius: 4px;
+                background: rgba(236, 178, 46, 0.2);
+                font-size: 1.15rem;
+                font-weight: 700;
+                color: #8a5a12;
             }
             .pinned vp-icon {
-                --vp-icon-size: 14px;
+                --vp-icon-size: 13px;
             }
             .header {
                 display: flex;
                 align-items: baseline;
-                gap: 4px;
+                gap: 8px;
                 margin-bottom: 2px;
             }
             .author {
                 font-size: 1.3rem;
-                font-weight: 500;
+                font-weight: 750;
             }
             .author.creator {
                 padding: 0 6px;
-                border-radius: 12px;
-                background: rgba(0, 0, 0, 0.6);
+                border-radius: 4px;
+                background: var(--vp-accent);
                 color: #fff;
             }
             .time {
-                font-size: 1.2rem;
-                color: var(--vp-text-secondary);
+                font-size: 1.15rem;
+                color: var(--vp-text-disabled);
             }
             .time:hover {
                 color: var(--vp-text-primary);
             }
             .content {
                 font-size: 1.4rem;
-                line-height: 2rem;
+                line-height: 2.1rem;
                 word-break: break-word;
             }
             .content vp-formatted-string {
@@ -205,11 +220,13 @@ Polymer({
         <style include="vp-shared-styles vp-button-styles">
             :host {
                 display: block;
-                margin-left: 56px;
+                margin-left: 17px;
+                padding-left: 30px;
+                border-left: 2px solid var(--vp-divider);
             }
             .toggle {
                 color: var(--vp-link);
-                margin-left: -12px;
+                margin-left: -10px;
             }
             .toggle vp-icon {
                 color: var(--vp-link);
@@ -236,7 +253,7 @@ Polymer({
         return String(!!value);
     },
     _icon(expanded) {
-        return expanded ? "chevronUp" : "chevronDown";
+        return expanded ? "chevronUp" : "reply";
     },
     _label(count, expanded) {
         return expanded ? msg("HIDE_REPLIES") : msg("REPLIES", { count });
@@ -300,31 +317,38 @@ Polymer({
             :host {
                 display: block;
                 margin-top: 24px;
+                padding: 16px;
+                border-radius: 10px;
+                border: 1px solid var(--vp-border);
+                background: var(--vp-surface-raised);
             }
             .header {
                 display: flex;
                 align-items: center;
-                gap: 32px;
-                margin-bottom: 24px;
+                gap: 24px;
+                margin-bottom: 20px;
             }
             h2 {
-                font-size: 2rem;
-                font-weight: 700;
+                font-size: 1.8rem;
+                font-weight: 800;
+                letter-spacing: -0.2px;
             }
             .composer {
                 display: flex;
-                gap: 16px;
-                margin-bottom: 32px;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 24px;
+                padding: 10px 12px;
+                border-radius: 10px;
+                background: var(--vp-background);
             }
             .composer vp-avatar {
-                --vp-avatar-size: 40px;
+                --vp-avatar-size: 36px;
             }
             .composer .input {
                 flex: 1 1 0;
-                padding-bottom: 4px;
-                border-bottom: 1px solid var(--vp-divider);
                 font-size: 1.4rem;
-                color: var(--vp-text-secondary);
+                color: var(--vp-text-disabled);
             }
             .placeholder {
                 display: flex;

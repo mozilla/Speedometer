@@ -16,37 +16,54 @@ Polymer({
             a {
                 display: flex;
                 align-items: center;
-                gap: 24px;
-                height: 40px;
+                gap: 14px;
+                height: 36px;
                 padding: 0 12px;
-                border-radius: 10px;
+                border-radius: var(--vp-radius);
                 font-size: 1.4rem;
+                color: var(--vp-text-primary);
             }
             a:hover {
                 background: var(--vp-hover);
             }
             :host([active]) a {
-                background: var(--vp-chip);
-                font-weight: 500;
+                background: var(--vp-accent-soft);
+                color: var(--vp-accent);
+                font-weight: 650;
+            }
+            vp-icon {
+                --vp-icon-size: 20px;
             }
             :host([mini]) a {
                 flex-direction: column;
                 justify-content: center;
-                gap: 6px;
-                height: 74px;
-                padding: 16px 0 14px;
-                font-size: 1rem;
+                gap: 4px;
+                height: 66px;
+                margin: 4px 6px;
+                padding: 8px 0 6px;
+                border-radius: 12px;
+                font-size: 1.05rem;
+                font-weight: 600;
+                letter-spacing: 0.02em;
+                color: var(--vp-text-secondary);
+            }
+            :host([mini]) vp-icon {
+                --vp-icon-size: 20px;
+            }
+            :host([mini][active]) a {
+                background: var(--vp-accent);
+                color: var(--vp-accent-contrast);
             }
             img {
-                width: 24px;
-                height: 24px;
-                border-radius: 50%;
+                width: 22px;
+                height: 22px;
+                border-radius: 6px;
             }
             .presence {
-                width: 4px;
-                height: 4px;
+                width: 6px;
+                height: 6px;
                 border-radius: 50%;
-                background: var(--vp-link);
+                background: var(--vp-highlight);
                 margin-left: auto;
             }
         </style>
@@ -79,32 +96,36 @@ Polymer({
             :host {
                 display: block;
                 width: var(--vp-guide-width);
-                height: 100%;
+                align-self: stretch;
                 overflow-y: auto;
-                padding: 12px;
+                padding: 8px;
                 background: var(--vp-surface);
+                border-right: 1px solid var(--vp-border);
                 scrollbar-width: thin;
             }
             :host([mini]) {
                 width: var(--vp-mini-guide-width);
-                padding: 4px;
+                padding: 4px 0;
                 overflow: hidden;
             }
             .section {
-                padding: 12px 0;
-                border-bottom: 1px solid var(--vp-divider);
+                padding: 8px 0;
+                border-bottom: 1px dashed var(--vp-divider);
             }
             .section:last-child {
                 border-bottom: 0;
             }
             .title {
-                padding: 6px 12px 4px;
-                font-size: 1.6rem;
-                font-weight: 600;
+                padding: 8px 12px 4px;
+                font-size: 1.15rem;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--vp-text-secondary);
             }
             .footer {
                 padding: 16px 12px;
-                font-size: 1.2rem;
+                font-size: 1.15rem;
                 color: var(--vp-text-disabled);
                 line-height: 1.8rem;
             }
@@ -123,7 +144,7 @@ Polymer({
                     </template>
                 </div>
             </template>
-            <div class="footer">About · Press · Copyright · Contact us · Creators · Advertise · Developers<br />Terms · Privacy · Policy &amp; Safety · Test new features</div>
+            <div class="footer">VideoPortal · About · For creators · Developers<br />Terms · Privacy · Accessibility</div>
         </template>
     `,
     properties: {
@@ -135,8 +156,8 @@ Polymer({
         if (!sections.length)
             return [];
         const first = sections[0].entries.slice(0, 3);
-        const you = sections[1].entries.slice(0, 1);
-        return first.concat(you);
+        const library = sections[1].entries.slice(0, 1);
+        return first.concat(library);
     },
     _limit(entries) {
         return entries.slice(0, flags.getNumber("guide_subscriptions_count", 7) + 3);

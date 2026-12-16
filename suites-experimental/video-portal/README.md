@@ -33,7 +33,7 @@ the icons were drawn for it. It ships no third-party assets.
     validated against a runtime schema and copied, text becomes runs (query
     highlighting, links for timestamps, hashtags and mentions), thumbnails are
     resolved for the current layout, commands are checked, and entity mutations
-    (likes, subscriptions, watch-later state) go to a keyed store that
+    (likes, follows, saved-for-later state) go to a keyed store that
     components subscribe to.
 -   A command resolver, pub/sub, an in-memory router and a response cache for
     back navigation, so the watch page is reused from one video to the next and
@@ -66,11 +66,11 @@ including every chunk the scheduler split it into (`vp-suggestions-updated`,
 -   `TypeSearchQuery`: types a query one key at a time; every key fetches
     suggestions, merges them with matching search history and renders the list.
 -   `SubmitSearch`: presses Enter and renders the search results: a channel
-    card, videos with chapters and badges, a shorts shelf and a "People also
-    watched" shelf.
+    card, videos with chapters and badges, a clips shelf and a "More like
+    this" shelf.
 -   `LoadMoreSearchResults`: scrolls to the end of the results to load the next
     page.
--   `ApplySearchFilter`: selects the "Recently uploaded" filter, which replaces
+-   `ApplySearchFilter`: selects the "Newest" filter, which replaces
     the results in place.
 -   `NavigateToWatch`: opens the first result: player chrome, metadata,
     description and the related videos.
@@ -84,7 +84,7 @@ including every chunk the scheduler split it into (`vp-suggestions-updated`,
     video from its response and comments caches.
 -   `NavigateToChannel`: opens the video owner's channel home: header, tabs,
     featured video and shelves.
--   `NavigateToChannelVideos`: switches to the Videos tab and its grid.
+-   `NavigateToChannelVideos`: switches to the Uploads tab and its grid.
 -   `LoadMoreChannelVideos`: scrolls the grid to load two more pages.
 
 The number of continuation pages scales with the `complexity` parameter.

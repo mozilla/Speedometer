@@ -19,20 +19,20 @@ Polymer({
             .row {
                 display: flex;
                 align-items: center;
-                gap: 12px;
-                height: 32px;
-                padding: 0 16px;
-                font-size: 1.6rem;
-                line-height: 2.4rem;
+                gap: 10px;
+                height: 34px;
+                padding: 0 14px;
+                font-size: 1.5rem;
+                line-height: 2.2rem;
                 cursor: default;
             }
             :host([selected]) .row,
             .row:hover {
-                background: var(--vp-hover);
+                background: var(--vp-accent-soft);
             }
             vp-icon {
-                --vp-icon-size: 20px;
-                color: var(--vp-text-secondary);
+                --vp-icon-size: 18px;
+                color: var(--vp-text-disabled);
             }
             .text {
                 flex: 1 1 0;
@@ -41,16 +41,20 @@ Polymer({
                 overflow: hidden;
                 text-overflow: ellipsis;
             }
+            .text .bold {
+                font-weight: 650;
+            }
             .remove {
-                font-size: 1.3rem;
-                color: var(--vp-link);
+                font-size: 1.2rem;
+                color: var(--vp-text-secondary);
+                text-decoration: underline;
                 visibility: hidden;
             }
             .row:hover .remove {
                 visibility: visible;
             }
-            :host([history]) .text {
-                color: #5c1fb4;
+            :host([history]) vp-icon {
+                color: var(--vp-highlight);
             }
         </style>
         <div class="row" role="option" aria-selected$="[[_bool(selected)]]" aria-label$="[[label]]" on-mousedown="_choose">
@@ -110,28 +114,34 @@ Polymer({
                 max-width: 640px;
                 min-width: 0;
                 position: relative;
+                align-items: center;
             }
             form {
                 display: flex;
                 flex: 1 1 0;
                 min-width: 0;
-                height: 40px;
+                height: 38px;
             }
             .box {
                 position: relative;
                 display: flex;
                 align-items: center;
+                gap: 8px;
                 flex: 1 1 0;
                 min-width: 0;
-                border: 1px solid #ccc;
+                padding: 0 4px 0 12px;
+                border: 1px solid var(--vp-border);
                 border-right: 0;
-                border-radius: 40px 0 0 40px;
-                padding: 0 4px 0 16px;
-                box-shadow: inset 0 1px 2px #eee;
+                border-radius: 10px 0 0 10px;
+                background: var(--vp-background);
             }
             :host([focused]) .box {
-                border-color: var(--vp-focus);
-                margin-left: 0;
+                border-color: var(--vp-accent);
+                background: var(--vp-surface-raised);
+            }
+            .lens {
+                --vp-icon-size: 16px;
+                color: var(--vp-text-disabled);
             }
             input {
                 flex: 1 1 0;
@@ -139,9 +149,12 @@ Polymer({
                 border: 0;
                 outline: 0;
                 font: inherit;
-                font-size: 1.6rem;
+                font-size: 1.5rem;
                 background: transparent;
                 color: var(--vp-text-primary);
+            }
+            input::placeholder {
+                color: var(--vp-text-disabled);
             }
             .clear {
                 visibility: hidden;
@@ -150,32 +163,37 @@ Polymer({
                 visibility: visible;
             }
             .submit {
-                width: 64px;
+                width: 56px;
                 flex: none;
-                border: 1px solid #d3d3d3;
-                border-radius: 0 40px 40px 0;
-                background: #f8f8f8;
+                border-radius: 0 10px 10px 0;
+                background: var(--vp-accent);
+                color: var(--vp-accent-contrast);
                 display: flex;
                 align-items: center;
                 justify-content: center;
             }
+            .submit vp-icon {
+                --vp-icon-size: 20px;
+            }
             .voice {
-                margin-left: 12px;
+                margin-left: 10px;
             }
             .suggestions {
                 position: absolute;
                 top: 44px;
                 left: 0;
-                right: 64px;
+                right: 56px;
                 z-index: 50;
-                padding: 16px 0;
-                border-radius: 12px;
+                padding: 6px 0;
+                border: 1px solid var(--vp-border);
+                border-radius: 10px;
                 background: var(--vp-surface-raised);
-                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+                box-shadow: 0 12px 32px rgba(29, 28, 36, 0.14);
             }
         </style>
         <form id="form" role="search" on-submit="_onSubmit">
             <div class="box">
+                <vp-icon class="lens" icon="search"></vp-icon>
                 <input
                     id="input"
                     name="search_query"
@@ -338,35 +356,48 @@ Polymer({
                 padding: 0 16px;
                 gap: 16px;
                 background: var(--vp-surface);
+                border-bottom: 1px solid var(--vp-border);
                 position: relative;
                 z-index: 10;
             }
             .start {
                 display: flex;
                 align-items: center;
-                gap: 16px;
+                gap: 12px;
                 flex: none;
             }
             .logo {
                 display: flex;
                 align-items: center;
-                gap: 4px;
-                font-size: 1.8rem;
-                font-weight: 700;
-                letter-spacing: -0.5px;
+                gap: 8px;
+                font-size: 1.9rem;
+                letter-spacing: -0.4px;
+                color: var(--vp-text-primary);
+            }
+            .logo .word {
+                font-weight: 400;
+            }
+            .logo .word b {
+                font-weight: 800;
+                color: var(--vp-accent);
             }
             .logo .mark {
+                position: relative;
                 width: 26px;
-                height: 24px;
-                clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
-                background: linear-gradient(135deg, #8b5cf6, #4c1d95);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: #fff;
+                height: 26px;
+                border-radius: 50%;
+                background: var(--vp-accent);
+                overflow: hidden;
             }
-            .logo .mark vp-icon {
-                --vp-icon-size: 14px;
+            .logo .mark .tab {
+                position: absolute;
+                right: -6px;
+                bottom: -6px;
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                background: var(--vp-highlight);
+                box-shadow: 0 0 0 3px var(--vp-surface);
             }
             .center {
                 flex: 1 1 0;
@@ -377,7 +408,7 @@ Polymer({
             .end {
                 display: flex;
                 align-items: center;
-                gap: 8px;
+                gap: 4px;
                 flex: none;
             }
             .notifications {
@@ -385,15 +416,16 @@ Polymer({
             }
             .count {
                 position: absolute;
-                top: 2px;
-                right: 2px;
+                top: 0;
+                right: 0;
                 min-width: 16px;
                 height: 16px;
                 padding: 0 4px;
-                border-radius: 8px;
-                background: var(--vp-accent);
-                color: #fff;
+                border-radius: 4px;
+                background: var(--vp-highlight);
+                color: var(--vp-text-primary);
                 font-size: 1rem;
+                font-weight: 700;
                 line-height: 16px;
                 text-align: center;
             }
@@ -401,17 +433,17 @@ Polymer({
         <div class="start">
             <vp-button icon="menu" variant="text" aria-text="[[_label('GUIDE_MENU')]]" on-vp-button-tap="_toggleGuide"></vp-button>
             <a class="logo" href="/" aria-label="VideoPortal home" on-click="_goHome"
-                ><span class="mark"><vp-icon icon="play"></vp-icon></span><span>VideoPortal</span></a
+                ><span class="mark"><span class="tab"></span></span><span class="word">video<b>portal</b></span></a
             >
         </div>
         <div class="center"><vp-searchbox id="searchbox"></vp-searchbox></div>
         <div class="end">
-            <vp-button icon="create" variant="text" aria-text="[[_label('CREATE')]]"></vp-button>
+            <vp-button icon="create" label="Upload" size="small" aria-text="[[_label('CREATE')]]"></vp-button>
             <div class="notifications">
                 <vp-button icon="bell" variant="text" aria-text="[[_notifications(notificationCount)]]"></vp-button>
                 <span class="count" hidden$="[[!notificationCount]]">[[notificationCount]]</span>
             </div>
-            <vp-button icon="avatar" variant="text" aria-text="[[_label('ACCOUNT')]]"></vp-button>
+            <vp-button class="account" icon="avatar" variant="text" aria-text="[[_label('ACCOUNT')]]"></vp-button>
         </div>
     `,
     properties: {

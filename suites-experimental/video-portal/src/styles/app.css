@@ -1,27 +1,31 @@
 html {
     font-size: 10px;
-    --vp-surface: #fff;
-    --vp-surface-raised: #fff;
-    --vp-background: #fff;
-    --vp-text-primary: #0f0f0f;
-    --vp-text-secondary: #606060;
-    --vp-text-disabled: #909090;
-    --vp-link: #065fd4;
-    --vp-link-hover: #def1ff;
-    --vp-chip: rgba(0, 0, 0, 0.05);
-    --vp-chip-hover: rgba(0, 0, 0, 0.1);
-    --vp-hover: rgba(0, 0, 0, 0.05);
-    --vp-divider: rgba(0, 0, 0, 0.1);
-    --vp-divider-strong: rgba(0, 0, 0, 0.2);
-    --vp-focus: #1a73e8;
-    --vp-accent: #7c3aed;
-    --vp-overlay: rgba(0, 0, 0, 0.8);
-    --vp-badge: rgba(0, 0, 0, 0.05);
-    --vp-radius: 8px;
-    --vp-masthead-height: 56px;
-    --vp-mini-guide-width: 72px;
-    --vp-guide-width: 240px;
-    --vp-font: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --vp-surface: #fffdf9;
+    --vp-surface-raised: #ffffff;
+    --vp-background: #f4f1ea;
+    --vp-text-primary: #1d1c24;
+    --vp-text-secondary: #5f5d6b;
+    --vp-text-disabled: #9a97a6;
+    --vp-link: #2b59c3;
+    --vp-link-hover: #e3eafa;
+    --vp-chip: #e9e5dc;
+    --vp-chip-hover: #ded9cd;
+    --vp-hover: rgba(29, 28, 36, 0.05);
+    --vp-border: #dcd7cb;
+    --vp-divider: #e4dfd4;
+    --vp-divider-strong: #cfc9bb;
+    --vp-focus: #2b59c3;
+    --vp-accent: #2b59c3;
+    --vp-accent-soft: #dde6f8;
+    --vp-accent-contrast: #ffffff;
+    --vp-highlight: #ecb22e;
+    --vp-overlay: rgba(23, 22, 30, 0.78);
+    --vp-badge: #efeadf;
+    --vp-radius: 6px;
+    --vp-masthead-height: 60px;
+    --vp-mini-guide-width: 76px;
+    --vp-guide-width: 260px;
+    --vp-font: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
 body {

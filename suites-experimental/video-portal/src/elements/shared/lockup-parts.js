@@ -29,26 +29,32 @@ Polymer({
             button {
                 display: flex;
                 align-items: center;
-                height: 28px;
-                border-radius: 4px;
-                background: var(--vp-overlay);
-                color: #fff;
+                height: 30px;
+                border-radius: 15px;
+                background: rgba(255, 253, 249, 0.94);
+                color: var(--vp-text-primary);
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
                 overflow: hidden;
             }
+            :host([toggled]) button {
+                background: var(--vp-accent);
+                color: var(--vp-accent-contrast);
+            }
             vp-icon {
-                --vp-icon-size: 20px;
-                margin: 4px;
+                --vp-icon-size: 18px;
+                margin: 6px;
             }
             .label {
                 max-width: 0;
                 overflow: hidden;
                 white-space: nowrap;
                 font-size: 1.2rem;
+                font-weight: 600;
                 transition: max-width 0.15s, padding 0.15s;
             }
             button:hover .label {
                 max-width: 160px;
-                padding-right: 8px;
+                padding-right: 10px;
             }
         </style>
         <button aria-label$="[[_label(action, toggled)]]" aria-pressed$="[[_bool(toggled)]]" on-click="_onClick">
@@ -59,7 +65,7 @@ Polymer({
     properties: {
         action: { type: Object, observer: "_actionChanged" },
         videoId: String,
-        toggled: { type: Boolean, value: false },
+        toggled: { type: Boolean, value: false, reflectToAttribute: true },
     },
     _actionChanged(action) {
         this.entityKey = action ? action.entityKey : null;
@@ -95,14 +101,14 @@ Polymer({
                 right: 0;
                 bottom: 0;
                 height: 4px;
-                background: rgba(255, 255, 255, 0.6);
+                background: rgba(255, 255, 255, 0.45);
             }
             :host([hidden]) {
                 display: none;
             }
             div {
                 height: 100%;
-                background: var(--vp-accent);
+                background: var(--vp-highlight);
             }
         </style>
         <div style$="width: [[percent]]%"></div>
@@ -127,21 +133,27 @@ Polymer({
             }
             .time-status {
                 position: absolute;
-                right: 4px;
-                bottom: 4px;
+                right: 6px;
+                bottom: 6px;
                 display: flex;
                 align-items: center;
                 height: 20px;
-                padding: 0 4px;
+                padding: 0 6px;
                 border-radius: 4px;
                 background: var(--vp-overlay);
                 color: #fff;
-                font-size: 1.2rem;
-                font-weight: 500;
-                line-height: 20px;
+                font-size: 1.15rem;
+                font-weight: 600;
+                letter-spacing: 0.3px;
+                font-variant-numeric: tabular-nums;
             }
-            .time-status.long {
-                background: rgba(0, 0, 0, 0.9);
+            .time-status.long::before {
+                content: "";
+                width: 6px;
+                height: 6px;
+                margin-right: 5px;
+                border-radius: 50%;
+                background: var(--vp-highlight);
             }
             .hover-text {
                 position: absolute;
@@ -153,12 +165,13 @@ Polymer({
                 gap: 6px;
                 padding: 6px 8px;
                 color: #fff;
-                background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
-                font-size: 1.2rem;
+                background: linear-gradient(transparent, rgba(43, 89, 195, 0.85));
+                font-size: 1.15rem;
+                font-weight: 600;
                 opacity: var(--vp-thumbnail-hover-opacity, 0);
             }
             .hover-text vp-icon {
-                --vp-icon-size: 18px;
+                --vp-icon-size: 16px;
             }
         </style>
         <div class$="time-status [[payload.style]]" hidden$="[[!_is(kind, 'timeStatus')]]" aria-label$="[[_durationLabel(kind, payload)]]">[[_duration(kind, payload)]]</div>
@@ -197,8 +210,10 @@ Polymer({
                 position: relative;
                 width: 100%;
                 padding-top: var(--vp-thumbnail-ratio, 56.25%);
-                border-radius: var(--vp-thumbnail-radius, 12px);
+                border-radius: var(--vp-thumbnail-radius, 6px);
                 overflow: hidden;
+                outline: 1px solid rgba(29, 28, 36, 0.06);
+                outline-offset: -1px;
             }
             :host([portrait]) a {
                 padding-top: 177.78%;
@@ -211,11 +226,11 @@ Polymer({
             }
             .hover-actions {
                 position: absolute;
-                top: 4px;
-                right: 4px;
+                top: 6px;
+                right: 6px;
                 display: flex;
                 flex-direction: column;
-                gap: 4px;
+                gap: 6px;
                 opacity: 0;
             }
             :host(:hover) .hover-actions {
@@ -292,7 +307,7 @@ Polymer({
                 display: block;
                 width: 100%;
                 height: 100%;
-                border-radius: 50%;
+                border-radius: var(--vp-avatar-radius, 30%);
                 overflow: hidden;
             }
         </style>
@@ -373,23 +388,29 @@ Polymer({
                 position: fixed;
                 z-index: 100;
                 min-width: 220px;
-                padding: 8px 0;
-                border-radius: 12px;
+                padding: 6px;
+                border: 1px solid var(--vp-border);
+                border-radius: 10px;
                 background: var(--vp-surface-raised);
-                box-shadow: 0 4px 32px rgba(0, 0, 0, 0.1);
+                box-shadow: 0 12px 32px rgba(29, 28, 36, 0.14);
             }
             button {
                 display: flex;
                 align-items: center;
-                gap: 16px;
+                gap: 12px;
                 width: 100%;
-                height: 36px;
-                padding: 0 16px;
+                height: 34px;
+                padding: 0 10px;
+                border-radius: 6px;
                 font-size: 1.4rem;
                 text-align: left;
             }
             button:hover {
-                background: var(--vp-hover);
+                background: var(--vp-accent-soft);
+            }
+            vp-icon {
+                --vp-icon-size: 18px;
+                color: var(--vp-text-secondary);
             }
         </style>
         <div role="menu">
@@ -466,6 +487,9 @@ Polymer({
                 padding: 16px 0;
                 min-height: 64px;
             }
+            .button.text {
+                border: 1px dashed var(--vp-divider-strong);
+            }
         </style>
         <button class="button text" hidden$="[[!_isButton(data.trigger)]]" on-click="_load">[[_buttonLabel(data.target)]]</button>
         <vp-spinner active="[[loading]]" hidden$="[[_isButton(data.trigger)]]"></vp-spinner>
@@ -507,7 +531,7 @@ Polymer({
             }
             #scroller {
                 display: flex;
-                gap: 12px;
+                gap: 8px;
                 overflow-x: auto;
                 scrollbar-width: none;
                 padding: 12px 0;
@@ -518,29 +542,39 @@ Polymer({
             .chip {
                 display: inline-flex;
                 align-items: center;
-                height: 32px;
-                padding: 0 12px;
-                border-radius: 8px;
-                background: var(--vp-chip);
-                font-size: 1.4rem;
-                font-weight: 500;
+                height: 30px;
+                padding: 0 14px;
+                border-radius: 999px;
+                border: 1px solid var(--vp-border);
+                background: var(--vp-surface-raised);
+                font-size: 1.3rem;
+                font-weight: 600;
                 white-space: nowrap;
+                color: var(--vp-text-secondary);
             }
             .chip:hover {
-                background: var(--vp-chip-hover);
+                border-color: var(--vp-divider-strong);
+                color: var(--vp-text-primary);
             }
             .chip[aria-selected="true"] {
-                background: var(--vp-text-primary);
-                color: var(--vp-surface);
+                border-color: var(--vp-accent);
+                background: var(--vp-accent-soft);
+                color: var(--vp-accent);
+            }
+            .chip[aria-selected="true"]::before {
+                content: "✓";
+                margin-right: 6px;
+                font-size: 1.1rem;
             }
             .arrow {
                 position: absolute;
-                top: 12px;
+                top: 13px;
                 z-index: 1;
-                background: var(--vp-surface);
+                background: linear-gradient(90deg, transparent, var(--vp-background) 40%);
             }
             .arrow.left {
                 left: 0;
+                background: linear-gradient(270deg, transparent, var(--vp-background) 40%);
             }
             .arrow.right {
                 right: 0;
@@ -627,12 +661,12 @@ Polymer({
             }
             .toggle {
                 margin-top: 4px;
-                font-size: 1.4rem;
-                font-weight: 500;
-                color: var(--vp-text-secondary);
+                font-size: 1.3rem;
+                font-weight: 650;
+                color: var(--vp-link);
             }
             .toggle:hover {
-                color: var(--vp-text-primary);
+                text-decoration: underline;
             }
         </style>
         <div id="content"><slot></slot></div>
@@ -712,14 +746,16 @@ Polymer({
             :host {
                 display: inline-flex;
             }
-            .button[aria-pressed="true"] vp-icon {
-                color: var(--vp-text-primary);
+            .button[aria-pressed="true"] {
+                border-color: var(--vp-accent);
+                background: var(--vp-accent-soft);
+                color: var(--vp-accent);
             }
         </style>
         <div class="segmented">
-            <button class="button" aria-pressed$="[[_is(entity.status, 'like')]]" aria-label$="[[_likeLabel(entity.likes, entity.status)]]" on-click="_like"><vp-icon class="icon" icon="like"></vp-icon><span>[[_count(entity.likes)]]</span></button>
+            <button class="button" aria-pressed$="[[_is(entity.status, 'like')]]" aria-label$="[[_likeLabel(entity.likes, entity.status)]]" on-click="_like"><vp-icon class="icon" icon="heart"></vp-icon><span>[[_count(entity.likes)]]</span></button>
             <div class="divider"></div>
-            <button class="button icon-only" aria-pressed$="[[_is(entity.status, 'dislike')]]" aria-label$="[[_dislikeLabel()]]" on-click="_dislike"><vp-icon class="icon" icon="dislike"></vp-icon></button>
+            <button class="button" aria-pressed$="[[_is(entity.status, 'dislike')]]" aria-label$="[[_dislikeLabel()]]" on-click="_dislike"><vp-icon class="icon" icon="notForMe"></vp-icon><span>[[_dislikeLabel()]]</span></button>
         </div>
     `,
     _is(status, value) {
@@ -754,25 +790,27 @@ Polymer({
             }
             .options {
                 position: absolute;
-                top: 40px;
+                top: 38px;
                 left: 0;
                 z-index: 20;
                 min-width: 180px;
-                padding: 8px 0;
-                border-radius: 12px;
+                padding: 6px;
+                border: 1px solid var(--vp-border);
+                border-radius: 10px;
                 background: var(--vp-surface-raised);
-                box-shadow: 0 4px 32px rgba(0, 0, 0, 0.1);
+                box-shadow: 0 12px 32px rgba(29, 28, 36, 0.14);
             }
             .option {
                 display: block;
                 width: 100%;
-                padding: 8px 16px;
+                padding: 8px 10px;
+                border-radius: 6px;
                 font-size: 1.4rem;
                 text-align: left;
             }
             .option:hover,
             .option[aria-selected="true"] {
-                background: var(--vp-hover);
+                background: var(--vp-accent-soft);
             }
         </style>
         <button class="button text" style="color: var(--vp-text-primary)" aria-haspopup="listbox" aria-expanded$="[[_bool(open)]]" on-click="_toggle"><vp-icon class="icon" icon="sort"></vp-icon><span>[[label]]</span></button>

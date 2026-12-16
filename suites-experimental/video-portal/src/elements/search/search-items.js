@@ -25,11 +25,14 @@ Polymer({
             .name {
                 font-size: 1.2rem;
                 line-height: 1.6rem;
+                font-weight: 600;
                 color: var(--vp-text-primary);
             }
             .time {
-                font-size: 1.2rem;
+                font-size: 1.15rem;
+                font-weight: 700;
                 color: var(--vp-link);
+                font-variant-numeric: tabular-nums;
             }
         </style>
         <vp-image image="[[chapter.thumbnail]]"></vp-image>
@@ -53,19 +56,22 @@ Polymer({
         <style include="vp-shared-styles">
             :host {
                 display: block;
-                margin-top: 12px;
+                margin-top: 10px;
             }
             .header {
                 display: flex;
                 align-items: center;
                 gap: 4px;
-                font-size: 1.2rem;
+                font-size: 1.15rem;
+                font-weight: 700;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
                 color: var(--vp-text-secondary);
             }
             .list {
                 display: flex;
                 gap: 8px;
-                margin-top: 8px;
+                margin-top: 6px;
                 overflow: hidden;
             }
         </style>
@@ -94,7 +100,16 @@ Polymer({
         <style include="vp-shared-styles vp-lockup-styles">
             :host {
                 display: block;
-                margin-top: 16px;
+                margin-top: 12px;
+            }
+            .lockup {
+                padding: 10px;
+                border: 1px solid var(--vp-border);
+                border-radius: 10px;
+                background: var(--vp-surface-raised);
+            }
+            .lockup:hover {
+                border-color: var(--vp-divider-strong);
             }
             .thumb-wrap {
                 width: min(360px, 48%);
@@ -102,7 +117,7 @@ Polymer({
             .title-row {
                 display: flex;
                 align-items: flex-start;
-                padding-right: 24px;
+                padding-right: 28px;
             }
             h3 {
                 flex: 1 1 0;
@@ -110,21 +125,32 @@ Polymer({
                 margin: 0 0 4px;
             }
             .title {
-                --vp-lockup-title-size: 1.8rem;
-                --vp-lockup-title-line: 2.6rem;
-                font-weight: 400;
+                --vp-lockup-title-size: 1.7rem;
+                --vp-lockup-title-line: 2.3rem;
+            }
+            .owner-row {
+                margin: 10px 0;
+                color: var(--vp-text-primary);
+                font-weight: 600;
             }
             .snippet {
                 margin-bottom: 8px;
-                font-size: 1.2rem;
+                padding-left: 8px;
+                border-left: 2px solid var(--vp-divider);
+                font-size: 1.25rem;
                 line-height: 1.8rem;
                 color: var(--vp-text-secondary);
+            }
+            .snippet .bold {
+                color: var(--vp-text-primary);
+                background: rgba(236, 178, 46, 0.24);
             }
             vp-avatar {
                 --vp-avatar-size: 24px;
             }
             .menu {
-                right: -8px;
+                top: 8px;
+                right: 6px;
             }
         </style>
         <div class="lockup" id="lockup">
@@ -176,12 +202,16 @@ Polymer({
         <style include="vp-shared-styles">
             :host {
                 display: block;
-                margin-top: 16px;
+                margin-top: 12px;
             }
             .card {
                 display: flex;
                 align-items: center;
                 gap: 16px;
+                padding: 12px 16px 12px 0;
+                border-radius: 10px;
+                border: 1px solid var(--vp-border);
+                background: linear-gradient(120deg, var(--vp-accent-soft), var(--vp-surface-raised) 55%);
             }
             .avatar-wrap {
                 width: min(360px, 48%);
@@ -190,27 +220,28 @@ Polymer({
                 flex: none;
             }
             vp-avatar {
-                --vp-avatar-size: 136px;
+                --vp-avatar-size: 120px;
             }
             .name {
                 display: flex;
                 align-items: center;
                 gap: 4px;
-                font-size: 1.8rem;
+                font-size: 1.9rem;
                 line-height: 2.6rem;
+                font-weight: 750;
             }
             .name vp-icon {
-                --vp-icon-size: 14px;
-                color: var(--vp-text-secondary);
+                --vp-icon-size: 16px;
+                color: var(--vp-accent);
             }
             .meta {
-                font-size: 1.2rem;
+                font-size: 1.25rem;
                 line-height: 1.8rem;
                 color: var(--vp-text-secondary);
             }
             .description {
                 margin-top: 4px;
-                font-size: 1.2rem;
+                font-size: 1.25rem;
                 line-height: 1.8rem;
                 color: var(--vp-text-secondary);
             }
@@ -247,17 +278,18 @@ Polymer({
                 flex: none;
             }
             vp-thumbnail {
-                --vp-thumbnail-radius: 8px;
+                --vp-thumbnail-radius: 10px;
             }
             .title {
                 margin-top: 8px;
-                font-size: 1.4rem;
-                line-height: 2rem;
-                font-weight: 500;
+                font-size: 1.35rem;
+                line-height: 1.9rem;
+                font-weight: 650;
             }
             .views {
-                font-size: 1.2rem;
-                color: var(--vp-text-secondary);
+                font-size: 1.15rem;
+                font-weight: 600;
+                color: var(--vp-accent);
             }
             .row {
                 position: relative;
@@ -293,24 +325,30 @@ Polymer({
         <style include="vp-shared-styles">
             :host {
                 display: block;
-                margin-top: 24px;
-                padding-bottom: 16px;
-                border-bottom: 1px solid var(--vp-divider);
+                margin-top: 12px;
+                padding: 14px;
+                border-radius: 10px;
+                background: #1a2233;
+                color: #f4f1ea;
+                --vp-text-primary: #f4f1ea;
+                --vp-text-secondary: #b4bccc;
+                --vp-accent: #8fb0ff;
             }
             .header {
                 display: flex;
                 align-items: center;
                 gap: 8px;
-                font-size: 2rem;
-                font-weight: 700;
+                font-size: 1.6rem;
+                font-weight: 800;
+                letter-spacing: 0.02em;
             }
             .header vp-icon {
-                color: var(--vp-accent);
+                color: var(--vp-highlight);
             }
             #items {
                 display: flex;
-                gap: 8px;
-                margin-top: 16px;
+                gap: 10px;
+                margin-top: 12px;
                 overflow: hidden;
             }
             :host([layout="grid"]) #items {
@@ -336,13 +374,24 @@ Polymer({
         <style include="vp-shared-styles vp-button-styles">
             :host {
                 display: block;
-                margin-top: 24px;
-                padding-bottom: 8px;
-                border-bottom: 1px solid var(--vp-divider);
+                margin-top: 16px;
+                padding: 4px 0 8px;
             }
             .header {
-                font-size: 2rem;
-                font-weight: 700;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 1.3rem;
+                font-weight: 800;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--vp-text-secondary);
+            }
+            .header::after {
+                content: "";
+                flex: 1 1 0;
+                height: 1px;
+                background: var(--vp-divider-strong);
             }
             #items > :nth-child(n + 3) {
                 display: none;
@@ -352,7 +401,7 @@ Polymer({
             }
             .toggle {
                 width: 100%;
-                margin-top: 8px;
+                margin-top: 10px;
             }
         </style>
         <div class="header">[[data.title]]</div>

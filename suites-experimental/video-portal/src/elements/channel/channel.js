@@ -23,32 +23,43 @@ Polymer({
             }
             .lockup {
                 flex-direction: column;
-                gap: 12px;
+                gap: 8px;
+                padding: 8px;
+                border-radius: 10px;
+            }
+            .lockup:hover {
+                background: var(--vp-surface-raised);
+                box-shadow: 0 0 0 1px var(--vp-border);
             }
             .thumb-wrap {
                 width: 100%;
             }
             .lockup .details {
                 flex-direction: row;
-                gap: 12px;
-                padding-right: 24px;
+                gap: 10px;
+                padding-right: 22px;
             }
             vp-avatar {
-                --vp-avatar-size: 36px;
+                --vp-avatar-size: 30px;
             }
             .title {
-                --vp-lockup-title-size: 1.6rem;
-                --vp-lockup-title-line: 2.2rem;
-                margin-bottom: 4px;
+                --vp-lockup-title-size: 1.5rem;
+                --vp-lockup-title-line: 2rem;
+                margin-bottom: 2px;
             }
             :host([compact]) .title {
-                --vp-lockup-title-size: 1.4rem;
-                --vp-lockup-title-line: 2rem;
+                --vp-lockup-title-size: 1.35rem;
+                --vp-lockup-title-line: 1.9rem;
+            }
+            vp-channel-name {
+                font-size: 1.25rem;
+                font-weight: 600;
+                color: var(--vp-text-primary);
             }
             .menu {
                 top: auto;
                 bottom: auto;
-                right: -8px;
+                right: 4px;
             }
         </style>
         <div class="lockup">
@@ -87,8 +98,8 @@ Polymer({
             :host {
                 display: grid;
                 grid-template-columns: repeat(var(--vp-items-per-row, 3), minmax(0, 1fr));
-                column-gap: var(--vp-grid-gutter, 16px);
-                margin-bottom: 40px;
+                column-gap: var(--vp-grid-gutter, 12px);
+                margin-bottom: 20px;
             }
         </style>
         <div id="cells" style="display: contents"></div>
@@ -120,10 +131,10 @@ Polymer({
                 position: sticky;
                 top: 0;
                 z-index: 2;
-                background: var(--vp-surface);
+                background: var(--vp-background);
             }
             #rows {
-                padding-top: 16px;
+                padding-top: 12px;
             }
             #footer:empty {
                 display: none;
@@ -251,17 +262,22 @@ Polymer({
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                width: 180px;
+                width: 160px;
                 flex: none;
+                padding: 14px 10px;
+                border-radius: 10px;
+                border: 1px solid var(--vp-border);
+                background: var(--vp-surface-raised);
                 text-align: center;
-                gap: 8px;
+                gap: 6px;
             }
             vp-avatar {
-                --vp-avatar-size: 104px;
+                --vp-avatar-size: 72px;
             }
             .name {
+                max-width: 100%;
                 font-size: 1.4rem;
-                font-weight: 500;
+                font-weight: 750;
             }
             .meta {
                 font-size: 1.2rem;
@@ -285,18 +301,21 @@ Polymer({
         <style include="vp-shared-styles vp-button-styles">
             :host {
                 display: block;
-                padding: 24px 0;
-                border-bottom: 1px solid var(--vp-divider);
+                padding: 20px 0;
+                border-bottom: 1px dashed var(--vp-divider-strong);
             }
             .header {
                 display: flex;
                 align-items: center;
                 gap: 8px;
-                margin-bottom: 16px;
+                margin-bottom: 12px;
             }
             h2 {
-                font-size: 2rem;
-                font-weight: 700;
+                font-size: 1.3rem;
+                font-weight: 800;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--vp-text-secondary);
                 flex: 1 1 0;
             }
             #viewport {
@@ -305,7 +324,7 @@ Polymer({
             }
             #items {
                 display: flex;
-                gap: 8px;
+                gap: 4px;
                 transition: transform 0.2s;
             }
             #items > vp-grid-video {
@@ -378,16 +397,19 @@ Polymer({
         <style include="vp-shared-styles">
             :host {
                 display: block;
-                padding: 24px 0;
+                padding: 18px 0;
             }
             h2 {
-                font-size: 2rem;
-                font-weight: 700;
-                margin-bottom: 16px;
+                font-size: 1.3rem;
+                font-weight: 800;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--vp-text-secondary);
+                margin-bottom: 10px;
             }
             #items {
                 display: flex;
-                gap: 16px;
+                gap: 10px;
                 overflow: hidden;
             }
         </style>
@@ -406,12 +428,12 @@ Polymer({
         <style include="vp-shared-styles">
             :host {
                 display: block;
-                padding: 24px 0;
-                border-bottom: 1px solid var(--vp-divider);
+                padding: 20px 0;
+                border-bottom: 1px dashed var(--vp-divider-strong);
             }
             .layout {
                 display: flex;
-                gap: 24px;
+                gap: 20px;
             }
             .thumb {
                 width: 45%;
@@ -419,18 +441,18 @@ Polymer({
             }
             .title {
                 font-size: 1.8rem;
-                line-height: 2.6rem;
-                font-weight: 500;
+                line-height: 2.4rem;
+                font-weight: 800;
             }
             .meta {
-                font-size: 1.2rem;
+                font-size: 1.25rem;
                 color: var(--vp-text-secondary);
                 margin: 6px 0;
             }
             vp-expander {
                 --vp-expander-lines: 6;
-                font-size: 1.2rem;
-                line-height: 1.8rem;
+                font-size: 1.3rem;
+                line-height: 1.9rem;
                 color: var(--vp-text-secondary);
             }
             vp-expander vp-formatted-string {
@@ -483,56 +505,70 @@ Polymer({
                 aspect-ratio: 6.2 / 1;
                 border-radius: 12px;
                 overflow: hidden;
+                outline: 1px solid var(--vp-border);
+                outline-offset: -1px;
             }
             .banner vp-image {
                 width: 100%;
                 height: 100%;
+                filter: saturate(0.85);
             }
             .info {
                 display: flex;
-                gap: 16px;
+                gap: 18px;
                 margin-top: 16px;
                 align-items: center;
             }
             vp-avatar {
-                --vp-avatar-size: 120px;
+                --vp-avatar-size: 112px;
+                --vp-avatar-radius: 32%;
             }
             h1 {
                 display: flex;
                 align-items: center;
                 gap: 6px;
-                font-size: 3.2rem;
-                line-height: 4.4rem;
-                font-weight: 700;
+                font-size: 2.8rem;
+                line-height: 3.6rem;
+                font-weight: 800;
+                letter-spacing: -0.4px;
             }
             h1 vp-icon {
                 --vp-icon-size: 18px;
-                color: var(--vp-text-secondary);
+                color: var(--vp-accent);
             }
             .meta {
-                font-size: 1.4rem;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                font-size: 1.3rem;
                 line-height: 2rem;
                 color: var(--vp-text-secondary);
             }
             .meta .handle {
-                color: var(--vp-text-primary);
-                font-weight: 500;
+                color: var(--vp-accent);
+                font-weight: 700;
+            }
+            .meta .stat {
+                padding: 0 8px;
+                border-radius: 4px;
+                background: var(--vp-chip);
+                font-weight: 600;
             }
             .description {
                 margin: 6px 0 4px;
-                font-size: 1.4rem;
+                font-size: 1.35rem;
                 color: var(--vp-text-secondary);
             }
             .links {
-                font-size: 1.4rem;
+                font-size: 1.3rem;
             }
             .links a {
                 color: var(--vp-link);
-                font-weight: 500;
+                font-weight: 650;
             }
             .actions {
                 display: flex;
-                gap: 8px;
+                gap: 6px;
                 margin-top: 12px;
             }
         </style>
@@ -541,7 +577,7 @@ Polymer({
             <vp-avatar image="[[data.avatar]]" label="[[data.name]]"></vp-avatar>
             <div class="flex-1">
                 <h1><span>[[data.name]]</span><vp-icon icon="verified" aria-label$="[[msg('VERIFIED')]]" hidden$="[[!data.verified]]"></vp-icon></h1>
-                <div class="meta"><span class="handle">[[data.handle]]</span><span class="dot">[[subscribersText(data.subscribers)]]</span><span class="dot">[[_videos(data.videoCount)]]</span></div>
+                <div class="meta"><span class="handle">[[data.handle]]</span><span class="stat">[[subscribersText(data.subscribers)]]</span><span class="stat">[[_videos(data.videoCount)]]</span></div>
                 <div class="description clamp-1"><vp-formatted-string text="[[data.description]]"></vp-formatted-string></div>
                 <div class="links" hidden$="[[isEmpty(data.links)]]">
                     <a href$="https://[[_firstLink(data.links)]]" rel="nofollow">[[_firstLink(data.links)]]</a>
@@ -550,7 +586,7 @@ Polymer({
                 <div class="meta" title$="[[_joined(data.joinedSecondsAgo, nowSeconds)]]"></div>
                 <div class="actions">
                     <vp-subscribe-button entity-key="[[data.entityKey]]" channel-name="[[data.name]]"></vp-subscribe-button>
-                    <vp-button label="Join" variant="tonal"></vp-button>
+                    <vp-button label="Support" variant="tonal"></vp-button>
                 </div>
             </div>
         </div>
@@ -587,37 +623,36 @@ Polymer({
         <style include="vp-shared-styles">
             :host {
                 display: block;
-                border-bottom: 1px solid var(--vp-divider);
-                margin-top: 8px;
+                margin-top: 14px;
             }
             .tabs {
-                display: flex;
-                gap: 24px;
+                display: inline-flex;
+                gap: 2px;
+                max-width: 100%;
+                padding: 3px;
+                border-radius: 10px;
+                background: var(--vp-chip);
                 overflow-x: auto;
                 scrollbar-width: none;
             }
             a {
-                position: relative;
                 display: inline-flex;
                 align-items: center;
-                height: 48px;
-                font-size: 1.6rem;
-                font-weight: 500;
+                height: 32px;
+                padding: 0 14px;
+                border-radius: 8px;
+                font-size: 1.35rem;
+                font-weight: 650;
                 color: var(--vp-text-secondary);
                 white-space: nowrap;
             }
-            a:hover,
-            a[aria-selected="true"] {
+            a:hover {
                 color: var(--vp-text-primary);
             }
-            a[aria-selected="true"]::after {
-                content: "";
-                position: absolute;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                height: 2px;
-                background: var(--vp-text-primary);
+            a[aria-selected="true"] {
+                background: var(--vp-surface-raised);
+                color: var(--vp-text-primary);
+                box-shadow: 0 1px 3px rgba(29, 28, 36, 0.15);
             }
         </style>
         <div class="tabs" role="tablist">
@@ -652,9 +687,9 @@ Polymer({
         <style include="vp-shared-styles">
             :host {
                 display: block;
-                max-width: 1284px;
+                max-width: 1200px;
                 margin: 0 auto;
-                padding: 0 24px 24px;
+                padding: 0 20px 24px;
             }
             #content {
                 min-height: 400px;
@@ -707,7 +742,7 @@ Polymer({
         <style include="vp-shared-styles">
             :host {
                 display: block;
-                padding: 0 24px 24px;
+                padding: 0 16px 24px;
             }
         </style>
         <vp-rich-grid id="grid"></vp-rich-grid>

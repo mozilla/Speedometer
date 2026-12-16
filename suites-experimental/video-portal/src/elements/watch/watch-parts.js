@@ -19,125 +19,144 @@ Polymer({
                 width: 100%;
                 aspect-ratio: 16 / 9;
                 max-height: calc(100vh - 169px);
-                background: #000;
-                border-radius: 12px;
+                border-radius: 10px;
                 overflow: hidden;
-                color: #fff;
+                background: #0b0b10;
+                color: #f4f1ea;
             }
             vp-image {
                 position: absolute;
                 inset: 0;
                 width: 100%;
                 height: 100%;
-                --vp-image-placeholder: #000;
+                --vp-image-placeholder: #0b0b10;
             }
             .big-play {
                 position: absolute;
                 left: 50%;
                 top: 50%;
-                width: 68px;
-                height: 48px;
-                margin: -24px 0 0 -34px;
-                border-radius: 14px;
-                background: rgba(33, 33, 33, 0.8);
+                width: 64px;
+                height: 64px;
+                margin: -32px 0 0 -32px;
+                border-radius: 50%;
+                background: rgba(255, 253, 249, 0.92);
+                color: var(--vp-accent);
                 display: flex;
                 align-items: center;
                 justify-content: center;
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
             }
             .big-play vp-icon {
-                --vp-icon-size: 32px;
+                --vp-icon-size: 30px;
+                margin-left: 4px;
             }
             .gradient {
                 position: absolute;
                 left: 0;
                 right: 0;
                 bottom: 0;
-                height: 98px;
-                background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+                height: 96px;
+                background: linear-gradient(transparent, rgba(11, 11, 16, 0.75));
             }
             .chrome {
                 position: absolute;
-                left: 12px;
-                right: 12px;
-                bottom: 0;
+                left: 10px;
+                right: 10px;
+                bottom: 8px;
+                padding: 6px 10px 2px;
+                border-radius: 10px;
+                background: rgba(23, 22, 30, 0.55);
+                backdrop-filter: blur(6px);
+                -webkit-backdrop-filter: blur(6px);
             }
             .progress {
                 position: relative;
                 display: flex;
-                gap: 2px;
-                height: 5px;
-                margin-bottom: 4px;
+                gap: 3px;
+                height: 8px;
+                margin-bottom: 2px;
             }
             .segment {
                 position: relative;
-                height: 3px;
-                margin-top: 1px;
-                background: rgba(255, 255, 255, 0.2);
+                height: 4px;
+                margin-top: 2px;
+                border-radius: 2px;
+                background: rgba(244, 241, 234, 0.22);
+                overflow: hidden;
             }
             .segment .loaded {
                 position: absolute;
                 left: 0;
                 top: 0;
                 bottom: 0;
-                background: rgba(255, 255, 255, 0.4);
+                background: rgba(244, 241, 234, 0.38);
             }
             .segment .played {
                 position: absolute;
                 left: 0;
                 top: 0;
                 bottom: 0;
-                background: var(--vp-accent);
+                background: var(--vp-highlight);
             }
             .scrubber {
                 position: absolute;
-                top: -4px;
-                width: 13px;
-                height: 13px;
-                margin-left: -6px;
-                border-radius: 50%;
-                background: var(--vp-accent);
+                top: -2px;
+                width: 4px;
+                height: 12px;
+                margin-left: -2px;
+                border-radius: 2px;
+                background: #f4f1ea;
             }
             .controls {
                 display: flex;
                 align-items: center;
-                height: 48px;
-                gap: 4px;
+                height: 38px;
+                gap: 2px;
             }
             .controls button {
-                width: 40px;
-                height: 40px;
+                width: 34px;
+                height: 34px;
+                border-radius: 6px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                color: #fff;
-                opacity: 0.9;
+                color: #f4f1ea;
+                opacity: 0.85;
             }
             .controls button:hover {
                 opacity: 1;
+                background: rgba(244, 241, 234, 0.12);
+            }
+            .controls vp-icon {
+                --vp-icon-size: 20px;
             }
             .time {
-                font-size: 1.3rem;
+                font-size: 1.25rem;
                 padding: 0 8px;
                 white-space: nowrap;
+                font-variant-numeric: tabular-nums;
             }
             .chapter-title {
-                font-size: 1.3rem;
+                font-size: 1.25rem;
+                font-weight: 600;
                 overflow: hidden;
                 text-overflow: ellipsis;
                 white-space: nowrap;
+                color: var(--vp-highlight);
             }
             .spacer {
                 flex: 1 1 0;
             }
             .quality {
                 position: absolute;
-                top: 6px;
-                right: 4px;
-                padding: 0 2px;
-                border-radius: 2px;
-                background: var(--vp-accent);
+                top: 2px;
+                right: 0;
+                padding: 0 3px;
+                border-radius: 3px;
+                background: var(--vp-highlight);
+                color: #17161e;
                 font-size: 0.8rem;
-                font-weight: 700;
+                font-weight: 800;
                 line-height: 1.2rem;
             }
         </style>
@@ -159,7 +178,7 @@ Polymer({
                 <button aria-label$="[[msg('NEXT')]]"><vp-icon icon="next"></vp-icon></button>
                 <button aria-label$="[[msg('MUTE')]]"><vp-icon icon="volume"></vp-icon></button>
                 <span class="time">[[_timeDisplay(position, data.duration)]]</span>
-                <span class="chapter-title" hidden$="[[!currentChapter]]">• [[currentChapter]]</span>
+                <span class="chapter-title" hidden$="[[!currentChapter]]">[[currentChapter]]</span>
                 <span class="spacer"></span>
                 <button aria-label$="[[msg('SUBTITLES')]]" hidden$="[[!data.captions]]"><vp-icon icon="captions"></vp-icon></button>
                 <button aria-label$="[[msg('SETTINGS')]]" class="relative"><vp-icon icon="settings"></vp-icon><span class="quality" hidden$="[[!_hd(data.qualities)]]">HD</span></button>
@@ -220,22 +239,33 @@ Polymer({
             :host {
                 display: block;
                 margin-top: 12px;
-                padding: 12px;
-                border-radius: 12px;
-                background: var(--vp-chip);
+                padding: 12px 14px;
+                border-radius: 10px;
+                border: 1px solid var(--vp-border);
+                background: var(--vp-surface-raised);
                 font-size: 1.4rem;
-                line-height: 2rem;
+                line-height: 2.1rem;
                 cursor: pointer;
             }
             :host([expanded]) {
                 cursor: default;
             }
             .info {
-                font-weight: 500;
+                font-size: 1.2rem;
+                font-weight: 700;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                color: var(--vp-text-secondary);
+                margin-bottom: 4px;
+            }
+            .info span + span::before {
+                content: "·";
+                margin: 0 6px;
             }
             .hashtag {
                 color: var(--vp-link);
-                margin-left: 4px;
+                margin-left: 6px;
+                text-transform: none;
             }
             p {
                 margin: 0 0 12px;
@@ -264,22 +294,27 @@ Polymer({
             }
             .chapter .thumb {
                 height: 94px;
-                border-radius: 8px;
-                background: rgba(0, 0, 0, 0.1);
+                border-radius: 6px;
+                background: var(--vp-chip);
             }
             .chapter .name {
-                font-weight: 500;
+                font-weight: 650;
             }
             .chapter .time {
                 color: var(--vp-link);
                 font-size: 1.2rem;
+                font-weight: 700;
+                font-variant-numeric: tabular-nums;
             }
             .links a {
                 display: block;
                 color: var(--vp-link);
             }
             .more {
-                font-weight: 500;
+                margin-top: 4px;
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: var(--vp-link);
             }
         </style>
         <div class="info">
@@ -361,12 +396,13 @@ Polymer({
         <style include="vp-shared-styles vp-button-styles">
             :host {
                 display: block;
-                margin-top: 12px;
+                margin-top: 14px;
             }
             h1 {
-                font-size: 2rem;
+                font-size: 2.1rem;
                 line-height: 2.8rem;
-                font-weight: 700;
+                font-weight: 800;
+                letter-spacing: -0.3px;
                 display: -webkit-box;
                 -webkit-box-orient: vertical;
                 -webkit-line-clamp: 2;
@@ -387,28 +423,28 @@ Polymer({
                 min-width: 0;
             }
             .owner vp-avatar {
-                --vp-avatar-size: 40px;
+                --vp-avatar-size: 42px;
             }
             .owner .name {
                 font-size: 1.6rem;
-                font-weight: 500;
+                font-weight: 750;
                 color: var(--vp-text-primary);
             }
             .owner .subs {
-                font-size: 1.2rem;
+                font-size: 1.25rem;
                 color: var(--vp-text-secondary);
             }
             .actions {
                 display: flex;
                 align-items: center;
-                gap: 8px;
+                gap: 6px;
                 flex-wrap: nowrap;
                 overflow: hidden;
             }
             .badges {
                 display: flex;
                 gap: 4px;
-                margin-bottom: 4px;
+                margin-bottom: 6px;
             }
         </style>
         <div class="badges" hidden$="[[isEmpty(data.badges)]]">
@@ -453,25 +489,27 @@ Polymer({
         <style include="vp-shared-styles vp-lockup-styles">
             :host {
                 display: block;
-                margin-bottom: 8px;
+                margin-bottom: 10px;
             }
             .lockup {
-                gap: 8px;
+                gap: 10px;
             }
             .thumb-wrap {
-                width: 168px;
+                width: 152px;
             }
             vp-thumbnail {
-                --vp-thumbnail-radius: 8px;
+                --vp-thumbnail-radius: 5px;
             }
             .title {
-                --vp-lockup-title-size: 1.4rem;
-                --vp-lockup-title-line: 2rem;
-                margin-bottom: 4px;
+                --vp-lockup-title-size: 1.35rem;
+                --vp-lockup-title-line: 1.9rem;
+                margin-bottom: 2px;
                 padding-right: 24px;
             }
             vp-channel-name {
                 font-size: 1.2rem;
+                font-weight: 600;
+                color: var(--vp-text-primary);
             }
             .badge-row {
                 margin-top: 4px;
@@ -507,9 +545,13 @@ Polymer({
         <style include="vp-shared-styles">
             :host {
                 display: block;
+                padding: 12px;
+                border-radius: 10px;
+                border: 1px solid var(--vp-border);
+                background: var(--vp-surface-raised);
             }
             vp-chip-cloud {
-                margin-bottom: 4px;
+                margin: -8px 0 2px;
             }
         </style>
         <vp-chip-cloud chips="[[data.chips]]" hidden$="[[!_chipsEnabled()]]"></vp-chip-cloud>

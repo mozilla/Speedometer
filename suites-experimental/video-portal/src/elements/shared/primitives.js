@@ -192,21 +192,23 @@ Polymer({
                 display: inline-flex;
                 align-items: center;
                 height: 18px;
-                padding: 0 4px;
-                border-radius: 2px;
-                background: var(--vp-badge);
+                padding: 0 6px;
+                border: 1px solid var(--vp-divider-strong);
+                border-radius: 4px;
+                background: transparent;
                 color: var(--vp-text-secondary);
-                font-size: 1.2rem;
-                font-weight: 500;
-                line-height: 18px;
-                letter-spacing: 0.3px;
+                font-size: 1.1rem;
+                font-weight: 700;
+                line-height: 16px;
+                letter-spacing: 0.4px;
+                text-transform: uppercase;
             }
             :host([kind="live"]) .badge {
-                background: var(--vp-accent);
-                color: #fff;
+                border-color: var(--vp-highlight);
+                color: var(--vp-highlight);
             }
             :host([kind="verified"]) .badge {
-                background: none;
+                border: 0;
                 padding: 0;
             }
         </style>

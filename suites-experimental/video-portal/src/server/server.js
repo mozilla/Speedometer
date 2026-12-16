@@ -34,13 +34,13 @@ const GRID_PAGE_SIZE = 20;
 const SUGGESTION_COUNT = 12;
 
 const SEARCH_FILTERS = [
-    ["all", "All"],
+    ["all", "Everything"],
     ["videos", "Videos"],
-    ["shorts", "Shorts"],
-    ["recent", "Recently uploaded"],
-    ["long", "Over 20 minutes"],
-    ["popular", "Most viewed"],
-    ["live", "Live"],
+    ["shorts", "Clips"],
+    ["recent", "Newest"],
+    ["long", "20+ min"],
+    ["popular", "Most played"],
+    ["live", "Streams"],
 ];
 
 let catalog = null;
@@ -234,16 +234,16 @@ function searchItems(query, filter, offset) {
         if (filter === "all" && index === 4) {
             const shelfStart = offset === 0 ? 0 : 6 + ((offset - SEARCH_FIRST_PAGE_SIZE) / SEARCH_PAGE_SIZE) * 6;
             const shorts = rankShorts(query).slice(shelfStart, shelfStart + 6);
-            items.push(`{"shortsShelf":{"title":"Shorts","items":${list(shorts.map((short) => shortLockup(data, short)))},"tracking":"${trackingParams(`ss-${query}-${offset}`)}"}}`);
+            items.push(`{"shortsShelf":{"title":"Clips","items":${list(shorts.map((short) => shortLockup(data, short)))},"tracking":"${trackingParams(`ss-${query}-${offset}`)}"}}`);
         }
         if (filter !== "shorts" && index === 9 && offset === 0) {
             const alsoWatched = ranked.slice(60, 64).map((other) => videoResult(data, other.video));
-            items.push(`{"verticalShelf":{"title":"People also watched","collapsedCount":2,"items":${list(alsoWatched)},"tracking":"${trackingParams(`vs-${query}`)}"}}`);
+            items.push(`{"verticalShelf":{"title":"More like this","collapsedCount":2,"items":${list(alsoWatched)},"tracking":"${trackingParams(`vs-${query}`)}"}}`);
         }
     });
     if (filter === "shorts") {
         const shorts = rankShorts(query).slice(offset / 2, offset / 2 + 12);
-        items.splice(0, items.length, `{"shortsShelf":{"title":"Shorts","layout":"grid","items":${list(shorts.map((short) => shortLockup(data, short)))},"tracking":"${trackingParams(`ssg-${query}-${offset}`)}"}}`);
+        items.splice(0, items.length, `{"shortsShelf":{"title":"Clips","layout":"grid","items":${list(shorts.map((short) => shortLockup(data, short)))},"tracking":"${trackingParams(`ssg-${query}-${offset}`)}"}}`);
     }
     if (end < ranked.length)
         items.push(continuationItem(encodeToken({ kind: "search", query, filter, offset: end }), "search-results"));
@@ -318,11 +318,11 @@ function relatedItems(video, filter, offset) {
 function relatedChips(video) {
     const channel = getCatalog().channelsById.get(video.channelId);
     return [
-        ["all", "All"],
-        ["channel", `From ${channel.name}`],
-        ["topic", "Related"],
-        ["recent", "Recently uploaded"],
-        ["watched", "Watched"],
+        ["all", "Up next"],
+        ["channel", `More from ${channel.name}`],
+        ["topic", "Same topic"],
+        ["recent", "Newest"],
+        ["watched", "Seen"],
     ].map(([id, label]) => ({
         id,
         label,
@@ -358,10 +358,10 @@ function watch(request) {
         },
         actions: [
             { id: "like", kind: "like", entityKey: `like:${video.id}` },
-            { id: "share", kind: "button", icon: "share", label: "Share", command: { signal: { name: "share", videoId: video.id } } },
-            { id: "download", kind: "button", icon: "download", label: "Download", command: { signal: { name: "download", videoId: video.id } } },
-            { id: "clip", kind: "button", icon: "scissors", label: "Clip", command: { signal: { name: "clip", videoId: video.id } } },
-            { id: "save", kind: "button", icon: "bookmark", label: "Save", command: { signal: { name: "saveToPlaylist", videoId: video.id } } },
+            { id: "save", kind: "button", icon: "bookmark", label: "Keep", command: { signal: { name: "saveToPlaylist", videoId: video.id } } },
+            { id: "share", kind: "button", icon: "share", label: "Send", command: { signal: { name: "share", videoId: video.id } } },
+            { id: "clip", kind: "button", icon: "scissors", label: "Cut a clip", command: { signal: { name: "clip", videoId: video.id } } },
+            { id: "download", kind: "button", icon: "download", label: "Offline", command: { signal: { name: "download", videoId: video.id } } },
         ],
         description: {
             paragraphs: video.description,
@@ -436,10 +436,10 @@ function comments(request) {
             ? JSON.stringify({
                 count: video.commentCount,
                 sortOptions: [
-                    { id: "top", label: "Top comments", selected: request.sort === "top" },
-                    { id: "newest", label: "Newest first", selected: request.sort === "newest" },
+                    { id: "top", label: "Most helpful", selected: request.sort === "top" },
+                    { id: "newest", label: "Latest", selected: request.sort === "newest" },
                 ],
-                composer: { placeholder: "Add a comment…", avatar: { sources: [{ url: data.users[0].avatar, width: 48, height: 48 }] } },
+                composer: { placeholder: "Join the discussion…", avatar: { sources: [{ url: data.users[0].avatar, width: 48, height: 48 }] } },
             })
             : undefined;
     return envelope("comments", hashString(video.id) + offset, {
@@ -502,12 +502,12 @@ function searchContinuation(request) {
 }
 
 const CHANNEL_TABS = [
-    ["home", "Home"],
-    ["videos", "Videos"],
-    ["shorts", "Shorts"],
-    ["live", "Live"],
-    ["playlists", "Playlists"],
-    ["posts", "Posts"],
+    ["home", "Overview"],
+    ["videos", "Uploads"],
+    ["shorts", "Clips"],
+    ["live", "Streams"],
+    ["playlists", "Collections"],
+    ["posts", "Community"],
 ];
 
 const CHANNEL_UPLOADS = 150;
@@ -575,14 +575,14 @@ function channelHome(channel) {
             onTap: watchEndpoint(featured.id),
             tracking: trackingParams(`fv-${featured.id}`),
         })}}`,
-        `{"horizontalShelf":{"title":"Videos","command":${JSON.stringify(channelEndpoint(channel.id, "videos"))},"items":${list(videos.slice(1, 11).map((video) => gridVideo(data, video, false)))},"tracking":"${trackingParams(
+        `{"horizontalShelf":{"title":"Latest uploads","command":${JSON.stringify(channelEndpoint(channel.id, "videos"))},"items":${list(videos.slice(1, 11).map((video) => gridVideo(data, video, false)))},"tracking":"${trackingParams(
             `hs1-${channel.id}`
         )}"}}`,
-        `{"shortsShelf":{"title":"Shorts","items":${list(shorts.map((short) => shortLockup(data, short)))},"tracking":"${trackingParams(`hs2-${channel.id}`)}"}}`,
-        `{"horizontalShelf":{"title":"Popular videos","items":${list(popular.slice(0, 10).map((video) => gridVideo(data, video, false)))},"tracking":"${trackingParams(`hs3-${channel.id}`)}"}}`,
+        `{"shortsShelf":{"title":"Clips","items":${list(shorts.map((short) => shortLockup(data, short)))},"tracking":"${trackingParams(`hs2-${channel.id}`)}"}}`,
+        `{"horizontalShelf":{"title":"Most played","items":${list(popular.slice(0, 10).map((video) => gridVideo(data, video, false)))},"tracking":"${trackingParams(`hs3-${channel.id}`)}"}}`,
     ];
     const related = data.channels.filter((other) => other.topicId === channel.topicId && other.id !== channel.id);
-    sections.push(`{"channelShelf":{"title":"Channels we like","items":${list(related.map((other) => channelResult(data, other)))},"tracking":"${trackingParams(`hs4-${channel.id}`)}"}}`);
+    sections.push(`{"channelShelf":{"title":"Featured creators","items":${list(related.map((other) => channelResult(data, other)))},"tracking":"${trackingParams(`hs4-${channel.id}`)}"}}`);
     return `{"sections":${list(sections)}}`;
 }
 
@@ -618,9 +618,9 @@ function browse(request) {
     let contents;
     if (tab === "videos") {
         const chips = [
-            ["latest", "Latest"],
-            ["popular", "Popular"],
-            ["oldest", "Oldest"],
+            ["latest", "Newest"],
+            ["popular", "Most played"],
+            ["oldest", "From the start"],
         ].map(([id, label]) => ({ id, label, selected: id === "latest", command: { reload: { target: "channel-grid", token: encodeToken({ kind: "grid", channelId: channel.id, sort: id, offset: 0, reload: true }) } } }));
         contents = `{"richGrid":{"target":"channel-grid","chips":${JSON.stringify(chips)},"items":${list(gridItems(channel, "latest", 0))}}}`;
     } else {
@@ -661,7 +661,7 @@ function homeItems(topicId, offset) {
 function home(request) {
     const data = getCatalog();
     const topicId = request.id && request.id !== "home" ? request.id : "all";
-    const chips = [{ id: "all", label: "All" }]
+    const chips = [{ id: "all", label: "For you" }]
         .concat(data.topics.map((topic) => ({ id: topic.id, label: topic.label })))
         .map((chip) => ({ ...chip, selected: chip.id === topicId, command: { reload: { target: "home-grid", token: encodeToken({ kind: "home", topicId: chip.id, offset: 0, reload: true }) } } }));
     return envelope("home", hashString(topicId), {

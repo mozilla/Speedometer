@@ -17,12 +17,12 @@ Polymer({
         <style include="vp-shared-styles">
             :host {
                 display: block;
-                padding: 24px;
+                padding: 20px;
             }
             .columns {
                 display: flex;
-                gap: 24px;
-                max-width: 1754px;
+                gap: 20px;
+                max-width: 1600px;
                 margin: 0 auto;
             }
             #primary {
@@ -30,14 +30,14 @@ Polymer({
                 min-width: 0;
             }
             #secondary {
-                width: 402px;
+                width: 380px;
                 flex: none;
             }
             :host(:not([two-columns])) #secondary {
                 display: none;
             }
             #below {
-                margin-top: 24px;
+                margin-top: 20px;
             }
         </style>
         <div class="columns">

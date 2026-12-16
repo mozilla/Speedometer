@@ -148,13 +148,13 @@ function videoMenu(videoId) {
     const item = (icon, label, name, apiUrl) => ({ icon, label, command: signalCommand(name, videoId, apiUrl), tracking: trackingParams(`menu-${name}-${videoId}`), accessibility: { label } });
     return {
         items: [
-            item("queue", "Add to queue", "addToQueue", "/v1/queue/add"),
-            item("clock", "Save to Watch later", "watchLater", "/v1/browse/edit_playlist"),
-            item("bookmark", "Save to playlist", "saveToPlaylist", "/v1/playlist/get_add_to_playlist"),
-            item("download", "Download", "download", "/v1/offline/get_download_action"),
-            item("share", "Share", "share", "/v1/share/get_share_panel"),
-            item("block", "Not interested", "dismiss", "/v1/feedback"),
-            item("flag", "Report", "report", "/v1/flag/get_form"),
+            item("queue", "Play next", "addToQueue", "/v1/queue/add"),
+            item("clock", "Save for later", "watchLater", "/v1/browse/edit_playlist"),
+            item("bookmark", "Add to a collection", "saveToPlaylist", "/v1/playlist/get_add_to_playlist"),
+            item("download", "Keep offline", "download", "/v1/offline/get_download_action"),
+            item("share", "Send to someone", "share", "/v1/share/get_share_panel"),
+            item("block", "Show fewer like this", "dismiss", "/v1/feedback"),
+            item("flag", "Flag", "report", "/v1/flag/get_form"),
         ],
         accessibility: { label: "Action menu" },
         tracking: trackingParams(`menu-${videoId}`),
@@ -175,9 +175,9 @@ function badgesOf(video) {
 function overlaysOf(video) {
     const overlays = [{ timeStatus: { seconds: video.duration, text: durationText(video.duration), style: video.duration > 3600 ? "long" : "default" } }];
     overlays.push({ resumeProgress: { entityKey: `video:${video.id}` } });
-    overlays.push({ hoverAction: { icon: "clock", label: "Watch later", toggledIcon: "check", toggledLabel: "Added", entityKey: `video:${video.id}`, field: "watchLater", tracking: trackingParams(`ov-wl-${video.id}`) } });
-    overlays.push({ hoverAction: { icon: "queue", label: "Add to queue", toggledIcon: "check", toggledLabel: "Queued", entityKey: `video:${video.id}`, field: "queued", tracking: trackingParams(`ov-q-${video.id}`) } });
-    overlays.push({ nowPlaying: { text: "Now playing" } });
+    overlays.push({ hoverAction: { icon: "clock", label: "Save for later", toggledIcon: "check", toggledLabel: "Saved", entityKey: `video:${video.id}`, field: "watchLater", tracking: trackingParams(`ov-wl-${video.id}`) } });
+    overlays.push({ hoverAction: { icon: "queue", label: "Play next", toggledIcon: "check", toggledLabel: "Up next", entityKey: `video:${video.id}`, field: "queued", tracking: trackingParams(`ov-q-${video.id}`) } });
+    overlays.push({ nowPlaying: { text: "Preview" } });
     return overlays;
 }
 
@@ -277,7 +277,7 @@ export function channelResult(catalog, channel) {
             verified: channel.verified,
             avatar: { sources: thumbnailSources(channel.avatar, "square") },
             subscribers: channel.subscribers,
-            subscriberCountText: simpleText(`${groupFormat.format(channel.subscribers)} subscribers`),
+            subscriberCountText: simpleText(`${groupFormat.format(channel.subscribers)} followers`),
             videoCount: channel.videoIds.length,
             description: { text: channel.description },
             onTap: channelEndpoint(channel.id),

@@ -11,26 +11,29 @@ Polymer({
         <style include="vp-shared-styles">
             :host {
                 display: block;
-                max-width: 1096px;
+                max-width: 980px;
                 margin: 0 auto;
-                padding: 0 24px 24px;
+                padding: 0 20px 24px;
             }
             .header {
                 position: sticky;
                 top: 0;
                 z-index: 2;
-                background: var(--vp-surface);
+                background: var(--vp-background);
             }
             .summary {
                 font-size: 1.2rem;
-                color: var(--vp-text-secondary);
+                font-weight: 600;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                color: var(--vp-text-disabled);
                 padding-bottom: 4px;
             }
             .refinements {
                 display: flex;
                 flex-wrap: wrap;
                 gap: 8px;
-                margin: 8px 0;
+                margin: 12px 0;
             }
         </style>
         <div class="header">
