@@ -1,0 +1,260 @@
+// Word lists the catalog is generated from. Every name and sentence in the
+// workload is assembled from these, so no real channel or video is depicted.
+
+export const TOPICS = [
+    {
+        id: "coffee",
+        label: "Coffee",
+        things: ["espresso machine", "grinder", "pour over", "milk frother", "home espresso setup", "tamper", "moka pot", "latte art", "cold brew", "flat white", "burr set", "portafilter"],
+        verbs: ["dial in", "upgrade", "clean", "calibrate", "compare", "rebuild"],
+        adjectives: ["budget", "single dose", "manual", "dual boiler", "compact", "flow profiling"],
+        channelWords: ["Crema", "Roast", "Bean", "Burr", "Shot", "Bloom"],
+    },
+    {
+        id: "woodwork",
+        label: "Woodworking",
+        things: ["workbench", "dovetail joint", "hand plane", "router table", "cutting board", "chisel set", "shop vacuum", "walnut table", "bookshelf", "tool chest"],
+        verbs: ["build", "restore", "sharpen", "finish", "design", "flatten"],
+        adjectives: ["hand tool", "small shop", "Japanese", "reclaimed", "weekend", "beginner"],
+        channelWords: ["Grain", "Joinery", "Sawdust", "Bench", "Timber", "Shavings"],
+    },
+    {
+        id: "homelab",
+        label: "Home lab",
+        things: ["home server", "network rack", "mini PC", "NAS build", "mesh network", "router firmware", "media server", "backup strategy", "smart plug", "solar battery"],
+        verbs: ["set up", "automate", "benchmark", "migrate", "secure", "monitor"],
+        adjectives: ["low power", "silent", "fanless", "rack mounted", "budget", "overkill"],
+        channelWords: ["Packet", "Rack", "Kernel", "Uptime", "Subnet", "Daemon"],
+    },
+    {
+        id: "cycling",
+        label: "Cycling",
+        things: ["gravel bike", "bike fit", "tubeless tyres", "chain wax", "bikepacking bags", "power meter", "wheelset", "rain jacket", "commuter bike", "touring route"],
+        verbs: ["ride", "service", "pack", "test", "fix", "train with"],
+        adjectives: ["lightweight", "all season", "steel", "carbon", "long distance", "urban"],
+        channelWords: ["Cadence", "Spoke", "Gravel", "Climb", "Pedal", "Draft"],
+    },
+    {
+        id: "cooking",
+        label: "Cooking",
+        things: ["sourdough starter", "cast iron pan", "weeknight curry", "ramen broth", "knife skills", "meal prep", "fermented hot sauce", "pizza dough", "dumplings", "stock pot"],
+        verbs: ["cook", "season", "prep", "bake", "ferment", "plate"],
+        adjectives: ["one pot", "30 minute", "restaurant style", "vegetarian", "slow cooked", "crispy"],
+        channelWords: ["Pantry", "Skillet", "Simmer", "Crumb", "Saucepan", "Brine"],
+    },
+    {
+        id: "photo",
+        label: "Photography",
+        things: ["prime lens", "film camera", "street photography", "light meter", "camera bag", "night sky", "portrait lighting", "photo editing", "tripod", "darkroom"],
+        verbs: ["shoot", "edit", "scan", "develop", "frame", "review"],
+        adjectives: ["manual focus", "vintage", "full frame", "pocketable", "medium format", "available light"],
+        channelWords: ["Aperture", "Shutter", "Exposure", "Grain", "Lens", "Frame"],
+    },
+    {
+        id: "garden",
+        label: "Gardening",
+        things: ["raised bed", "compost bin", "tomato plants", "drip irrigation", "seed starting", "herb garden", "fruit tree", "greenhouse", "pollinator patch", "potting soil"],
+        verbs: ["grow", "plant", "prune", "water", "harvest", "propagate"],
+        adjectives: ["no dig", "small space", "balcony", "organic", "low maintenance", "native"],
+        channelWords: ["Sprout", "Loam", "Trellis", "Mulch", "Seedling", "Orchard"],
+    },
+    {
+        id: "space",
+        label: "Space",
+        things: ["telescope", "lunar landing", "planet transit", "star tracker", "rocket engine", "space station", "meteor shower", "comet", "orbital mechanics", "eclipse"],
+        verbs: ["observe", "explain", "track", "photograph", "simulate", "launch"],
+        adjectives: ["backyard", "deep sky", "reusable", "low orbit", "amateur", "interplanetary"],
+        channelWords: ["Orbit", "Apogee", "Nebula", "Parsec", "Zenith", "Payload"],
+    },
+    {
+        id: "music",
+        label: "Music",
+        things: ["chord progression", "synth patch", "drum groove", "bass line", "home studio", "guitar pedal", "mixing desk", "vocal take", "ear training", "piano voicing"],
+        verbs: ["play", "record", "mix", "practice", "arrange", "jam"],
+        adjectives: ["lo-fi", "analog", "modular", "acoustic", "jazz", "minimal"],
+        channelWords: ["Chord", "Tempo", "Groove", "Octave", "Fader", "Riff"],
+    },
+    {
+        id: "retro",
+        label: "Retro computing",
+        things: ["8-bit computer", "floppy drive", "CRT monitor", "sound card", "keyboard restoration", "game cartridge", "BASIC program", "capacitor replacement", "disk image", "arcade cabinet"],
+        verbs: ["restore", "repair", "program", "recap", "boot", "archive"],
+        adjectives: ["forgotten", "rare", "beige", "home built", "untested", "mint condition"],
+        channelWords: ["Pixel", "Sprite", "Byte", "Phosphor", "Cassette", "Bitplane"],
+    },
+    {
+        id: "running",
+        label: "Running",
+        things: ["marathon plan", "trail shoes", "tempo run", "running form", "race day", "recovery week", "hill repeats", "GPS watch", "hydration vest", "ultra race"],
+        verbs: ["train for", "run", "pace", "recover from", "review", "finish"],
+        adjectives: ["sub three hour", "first", "beginner", "winter", "mountain", "easy"],
+        channelWords: ["Stride", "Pace", "Trail", "Split", "Tempo", "Mile"],
+    },
+    {
+        id: "chess",
+        label: "Chess",
+        things: ["opening repertoire", "endgame study", "blitz game", "tournament", "puzzle rush", "rook endgame", "gambit", "middlegame plan", "simul", "classical game"],
+        verbs: ["analyse", "play", "study", "explain", "annotate", "prepare"],
+        adjectives: ["aggressive", "positional", "beginner friendly", "tricky", "sharp", "classic"],
+        channelWords: ["Gambit", "Rook", "Tempo", "Castle", "Endgame", "Fianchetto"],
+    },
+];
+
+export const TITLE_TEMPLATES = [
+    "I tried every {adjective} {thing} so you don't have to",
+    "{Thing} vs {thing2}: which one should you buy?",
+    "How to {verb} a {thing} in 10 minutes",
+    "The {adjective} {thing} guide nobody asked for",
+    "{count} mistakes everyone makes with their {thing}",
+    "Why my {thing} costs less than yours",
+    "A week with a {adjective} {thing}",
+    "Can you {verb} a {thing} on a budget?",
+    "{Thing} explained in plain words",
+    "Building the perfect {adjective} {thing} (part {part})",
+    "Don't {verb} your {thing} before watching this",
+    "Testing {count} {thing}s side by side",
+    "My {adjective} {thing} after one year",
+    "Everything I learned trying to {verb} a {thing}",
+    "{Thing} tier list ({year} edition)",
+    "The quiet upgrade: a {adjective} {thing}",
+    "Beginner to confident: {verb} a {thing}",
+    "Is the {adjective} {thing} worth it?",
+];
+
+export const CHANNEL_SUFFIXES = ["Lab", "Works", "Corner", "Notes", "Club", "Studio", "Weekly", "Journal", "Workshop", "Collective", "Diaries", "School"];
+
+export const FIRST_NAMES = [
+    "Ada",
+    "Bao",
+    "Carmen",
+    "Dmitri",
+    "Efua",
+    "Farid",
+    "Greta",
+    "Hiro",
+    "Ines",
+    "Jonah",
+    "Kalani",
+    "Leila",
+    "Mateo",
+    "Nadia",
+    "Oskar",
+    "Priya",
+    "Quinn",
+    "Rafael",
+    "Sana",
+    "Tomas",
+    "Uma",
+    "Viktor",
+    "Wen",
+    "Ximena",
+    "Yusuf",
+    "Zofia",
+    "Amara",
+    "Bruno",
+    "Chloe",
+    "Deniz",
+    "Elif",
+    "Felix",
+    "Gwen",
+    "Hamid",
+    "Ilse",
+    "Jun",
+];
+
+export const LAST_PARTS = ["river", "stone", "field", "brook", "maple", "north", "harbor", "ember", "willow", "summit", "cedar", "meadow", "pine", "falcon", "coral", "atlas"];
+
+export const DESCRIPTION_SENTENCES = [
+    "In this video we take a long look at the {thing} and whether it holds up after daily use.",
+    "I bought it with my own money and nobody paid for this review.",
+    "We start with the basics and work up to the details most people skip.",
+    "If you are new to {topic}, the first few minutes cover everything you need.",
+    "Thanks to everyone in the comments who suggested this one.",
+    "The measurements are in the pinned comment if you want to repeat the test.",
+    "Part {part} of the series is linked at the end.",
+    "Let me know what I should {verb} next.",
+    "This took three weekends, two trips to the store and one small disaster.",
+    "Timestamps are below so you can jump to the part you care about.",
+    "Everything shown here is my own setup, so your results may differ.",
+    "No affiliate links, just things I actually use.",
+];
+
+export const COMMENT_SENTENCES = [
+    "This is exactly the video I needed before buying a {thing}.",
+    "The part at {time} made it finally click for me.",
+    "I have been doing this wrong for years, thank you.",
+    "Can you do a follow up on the {adjective} version?",
+    "Mine arrived yesterday and I already tried the tip about the {thing}.",
+    "The editing on this channel keeps getting better.",
+    "Honest reviews like this are rare, subscribed.",
+    "Watching this at 2am instead of sleeping, no regrets.",
+    "I disagree about the {thing}, but the rest is spot on.",
+    "Could you share the settings you used at {time}?",
+    "Five years of {topic} and I still learned something.",
+    "The comparison table would make a great pinned comment.",
+    "My partner thinks I have a {thing} problem. They are right.",
+    "This deserves way more views.",
+    "Tried it this morning and it works, thanks!",
+    "Anyone else here after the last video?",
+    "The sound of that {thing} is so satisfying.",
+    "Please never stop making these.",
+    "Saving this for the weekend.",
+    "Clear, calm and to the point. Perfect.",
+];
+
+export const REPLY_SENTENCES = [
+    "Same here!",
+    "Totally agree with this.",
+    "It is at {time} if anyone is looking.",
+    "I think the {adjective} one is better value.",
+    "Ha, my {thing} too.",
+    "Good question, I would like to know as well.",
+    "This comment deserves more likes.",
+    "Thanks for pointing that out.",
+    "You can find it in the description.",
+    "Mine did the same thing at first.",
+];
+
+export const HASHTAGS = ["howto", "review", "diy", "beginner", "tutorial", "explained", "budget", "upgrade", "weekend", "setup", "comparison", "tips"];
+
+export const CHAPTER_TITLES = ["Intro", "Unboxing", "First impressions", "Setup", "The test", "Results", "What I would change", "Price and value", "Verdict", "Bonus round", "Q and A", "Outro"];
+
+export const GUIDE_SECTIONS = [
+    {
+        title: null,
+        entries: [
+            ["home", "Home"],
+            ["shorts", "Shorts"],
+            ["subscriptions", "Subscriptions"],
+        ],
+    },
+    {
+        title: "You",
+        entries: [
+            ["history", "History"],
+            ["playlists", "Playlists"],
+            ["watch-later", "Watch later"],
+            ["liked", "Liked videos"],
+        ],
+    },
+    {
+        title: "Explore",
+        entries: [
+            ["trending", "Trending"],
+            ["music", "Music"],
+            ["gaming", "Gaming"],
+            ["news", "News"],
+            ["sports", "Sports"],
+            ["learning", "Learning"],
+        ],
+    },
+    {
+        title: "More",
+        entries: [
+            ["settings", "Settings"],
+            ["report", "Report history"],
+            ["help", "Help"],
+            ["feedback", "Send feedback"],
+        ],
+    },
+];
