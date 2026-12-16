@@ -79,6 +79,34 @@ function getNumberOfCommentPages() {
     return Math.max(1, Math.round(getNumberOfItemsToAdd() / 34));
 }
 
+// How many continuation pages a step loads, scaled with the complexity param:
+// `pagesAtDefault` pages at complexity 1.
+function getNumberOfVideoPortalPages(pagesAtDefault) {
+    return Math.max(1, Math.round((getNumberOfItemsToAdd() / 100) * pagesAtDefault));
+}
+
+// Scrolls the last continuation item of `list` into view and dispatches the
+// scroll event by hand, so the next page starts loading without waiting for
+// a frame.
+async function loadVideoPortalPages(page, list, pagesAtDefault = 1) {
+    const scroller = page.querySelector("vp-app #scroller");
+    for (let i = 0; i < getNumberOfVideoPortalPages(pagesAtDefault); i++) {
+        const continuation = page.querySelector(`${list} vp-continuation`);
+        if (!continuation)
+            break;
+        const applied = waitForAppEvent(page, "vp-continuation-applied");
+        continuation.scrollIntoView({ block: "end", behavior: "instant" });
+        scroller.dispatchEvent("scroll");
+        await applied;
+    }
+}
+
+async function navigateVideoPortal(page, click) {
+    const finished = waitForAppEvent(page, "vp-navigate-finish");
+    click();
+    await finished;
+}
+
 export const ExperimentalSuites = freezeSuites([
     {
         name: "TodoMVC-LocalStorage",
@@ -984,6 +1012,83 @@ export const ExperimentalSuites = freezeSuites([
                     button.click();
                     await commitPendingUpdates();
                 }
+            }),
+        ],
+    },
+    {
+        name: "VideoPortal-Polymer",
+        url: "suites-experimental/video-portal/dist/index.html",
+        resources: "suites-experimental/video-portal/dist/resources.txt",
+        tags: ["video-portal", "experimental", "webcomponents"],
+        type: "async",
+        async prepare(page) {
+            await page.waitForElement("vp-app[loaded]");
+        },
+        tests: [
+            // Every key fetches and renders a new list of suggestions.
+            new BenchmarkTestStep("TypeSearchQuery", async (page) => {
+                const input = page.querySelector("vp-searchbox #input");
+                input.focus();
+                const query = "home espresso setup on a budget";
+                for (let i = 1; i <= query.length; i++) {
+                    const updated = waitForAppEvent(page, "vp-suggestions-updated");
+                    const key = query[i - 1];
+                    input.dispatchKeyEvent("keydown", key.charCodeAt(0), key);
+                    input.setValue(query.slice(0, i));
+                    input.dispatchEvent("input");
+                    input.dispatchKeyEvent("keyup", key.charCodeAt(0), key);
+                    await updated;
+                }
+            }),
+            new BenchmarkTestStep("SubmitSearch", async (page) => {
+                const input = page.querySelector("vp-searchbox #input");
+                await navigateVideoPortal(page, () => input.enter("keydown"));
+            }),
+            new BenchmarkTestStep("LoadMoreSearchResults", async (page) => {
+                await loadVideoPortalPages(page, "vp-search-page");
+            }),
+            new BenchmarkTestStep("ApplySearchFilter", async (page) => {
+                page.querySelector("vp-app #scroller").scrollTop = 0;
+                const reloaded = waitForAppEvent(page, "vp-reload-applied");
+                page.querySelector('vp-search-page vp-chip-cloud .chip[data-chip-id="recent"]').click();
+                await reloaded;
+            }),
+            new BenchmarkTestStep("NavigateToWatch", async (page) => {
+                page.querySelector("vp-app #scroller").scrollTop = 0;
+                await navigateVideoPortal(page, () => page.querySelector("vp-search-page vp-video-result a#title").click());
+            }),
+            new BenchmarkTestStep("LoadComments", async (page) => {
+                await loadVideoPortalPages(page, "vp-watch-page vp-comments");
+            }),
+            new BenchmarkTestStep("ExpandCommentReplies", async (page) => {
+                const toggles = page.querySelectorAll("vp-watch-page vp-comment-replies:not([hidden]) .toggle");
+                for (const toggle of toggles.slice(0, 7)) {
+                    const loaded = waitForAppEvent(page, "vp-replies-loaded");
+                    toggle.click();
+                    await loaded;
+                }
+            }),
+            new BenchmarkTestStep("LoadMoreComments", async (page) => {
+                await loadVideoPortalPages(page, "vp-watch-page vp-comments", 2);
+            }),
+            new BenchmarkTestStep("NavigateToRelatedVideo", async (page) => {
+                page.querySelector("vp-app #scroller").scrollTop = 0;
+                await navigateVideoPortal(page, () => page.querySelector("vp-watch-page vp-related vp-compact-video a.title").click());
+            }),
+            // Alt+Left is the browser's back shortcut; the app keeps its own
+            // history, so it handles the key itself.
+            new BenchmarkTestStep("NavigateBack", async (page) => {
+                await navigateVideoPortal(page, () => page.querySelector("vp-app").dispatchKeyEvent("keydown", 37, "ArrowLeft", { altKey: true }));
+            }),
+            new BenchmarkTestStep("NavigateToChannel", async (page) => {
+                page.querySelector("vp-app #scroller").scrollTop = 0;
+                await navigateVideoPortal(page, () => page.querySelector("vp-watch-page vp-watch-metadata vp-channel-name a#name").click());
+            }),
+            new BenchmarkTestStep("NavigateToChannelVideos", async (page) => {
+                await navigateVideoPortal(page, () => page.querySelector('vp-channel-page vp-channel-tabs a[data-tab="videos"]').click());
+            }),
+            new BenchmarkTestStep("LoadMoreChannelVideos", async (page) => {
+                await loadVideoPortalPages(page, "vp-channel-page vp-rich-grid", 2);
             }),
         ],
     },
