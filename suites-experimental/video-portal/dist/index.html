@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>VideoPortal</title>
+        <script>
+            // Large Polymer sites force the ShadyDOM polyfill even where native
+            // Shadow DOM exists, in noPatch mode, so every component tree is plain
+            // light DOM driven through ShadyDOM.wrap(). Must be set before the
+            // polyfill loads.
+            window.ShadyDOM = { force: true, noPatch: true, preferPerformance: true };
+        </script>
+        
+      <script type="module" crossorigin src="./assets/index.js"></script>
+      <link rel="stylesheet" href="./assets/index.css">
+    </head>
+    <body>
+        <vp-app id="app"></vp-app>
+        
+    </body>
+</html>
