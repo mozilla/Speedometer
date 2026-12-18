@@ -1,14 +1,22 @@
 // The benchmark steps, the journey of the reference profiles: reload a short
 // conversation, type a follow-up, send it, receive the reply. Each step drives
-// the page frame's real controls and resolves once the page is idle.
+// the page frame's real controls and resolves once the page is idle. Steps
+// with ignoreResult run but are left out of the results.
 import { find, focusEditor, pressEnter, typeCharacter } from "./interact.mjs";
 
 export function createSteps() {
     return [
         {
+            name: "PrepareConversation",
+            ignoreResult: true,
+            async run(h) {
+                await h.load();
+            },
+        },
+        {
             name: "LoadConversation",
             async run(h) {
-                await h.navigate();
+                await h.start();
             },
         },
         {

@@ -24,7 +24,8 @@ if (window.top !== window || params.has("benchmark")) {
             const start = performance.now();
             try {
                 await step.run(harness);
-                result.steps.push({ name: step.name, ms: Math.round(performance.now() - start) });
+                if (!step.ignoreResult)
+                    result.steps.push({ name: step.name, ms: Math.round(performance.now() - start) });
             } catch (error) {
                 result.steps.push({ name: step.name, error: String(error.stack ?? error) });
                 result.done = true;
