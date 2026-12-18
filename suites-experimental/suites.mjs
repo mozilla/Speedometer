@@ -296,6 +296,17 @@ export const ExperimentalSuites = freezeSuites([
         type: "remote",
     },
     {
+        name: "AssistantChat-React",
+        url: "suites-experimental/assistantchat-react/dist/index.html",
+        resources: "suites-experimental/assistantchat-react/dist/resources.txt",
+        tags: ["topsitebench", "experimental", "react"],
+        // The logged-in desktop layout with the sidebar open next to the
+        // conversation, scaled into the frame.
+        viewport: { width: 1440, height: 815 },
+        async prepare() {},
+        type: "remote",
+    },
+    {
         name: "DocsEditor-Closure",
         url: "suites-experimental/docseditor-closure/dist/index.html",
         resources: "suites-experimental/docseditor-closure/dist/resources.txt",
