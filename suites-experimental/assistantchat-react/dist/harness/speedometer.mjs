@@ -7,7 +7,7 @@ import { appName, appVersion, createSuites } from "./workload-test.mjs";
 // what you send is answered by the recorded reply. In the Speedometer frame,
 // or with ?benchmark, it prepares and waits for the suite. ?journey runs the
 // steps (?journey=<n> times) and leaves the per-step times in
-// window.journeyResult.
+// window.journeyResult, the unscored steps marked ignored.
 const harness = new Harness();
 window.chatHarness = harness;
 await harness.prepare();
@@ -24,8 +24,7 @@ if (window.top !== window || params.has("benchmark")) {
             const start = performance.now();
             try {
                 await step.run(harness);
-                if (!step.ignoreResult)
-                    result.steps.push({ name: step.name, ms: Math.round(performance.now() - start) });
+                result.steps.push({ name: step.name, ms: Math.round(performance.now() - start), ...(step.ignoreResult && { ignored: true }) });
             } catch (error) {
                 result.steps.push({ name: step.name, error: String(error.stack ?? error) });
                 result.done = true;

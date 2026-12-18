@@ -1,6 +1,6 @@
 {
     "workload": "assistantchat-react",
-    "commit": "a9bd8b6242ea85767b49ef9e24dd02f0b0e34f11",
+    "commit": "371bb6dfb11c57f88d79979272a8572c0ed6c2e5",
     "dirty": [],
     "built": true,
     "dist": "workloads/assistantchat-react/dist"
