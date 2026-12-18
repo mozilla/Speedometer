@@ -1,7 +1,7 @@
 {
     "workload": "newsportal-next",
-    "commit": "5a2a1b50d3a83de940275bc131f2d99e659e6d26",
+    "commit": "eac484d8b53d3f48ecc66e47b380fd3a4c05e53d",
     "dirty": [],
-    "built": false,
+    "built": true,
     "dist": "workloads/newsportal-next/dist"
 }

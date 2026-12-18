@@ -1,5 +1,5 @@
-// The steps of the React version of the YouTube-like workload, shared by
-// workload-test.mjs (Speedometer) and tools/verify.mjs. They have the same
+// The steps of the React version of the YouTube-like workload, run by
+// workload-test.mjs (Speedometer). They have the same
 // names and user actions as the realistic version's steps (yt-workload
 // build/page/steps.mjs). Each step performs a user action through the DOM in
 // act() and names the app event that signals that the resulting response was

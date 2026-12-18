@@ -1,5 +1,5 @@
-// The steps of the YouTube-like workload, shared by page/workload-test.mjs
-// (Speedometer) and tools/verify.mjs. Each step performs a user action through
+// The steps of the YouTube-like workload, run by page/workload-test.mjs
+// (Speedometer). Each step performs a user action through
 // the DOM in act() and names the app event that signals the resulting
 // response was handled; targetIds (an array, or a function called before act())
 // restricts that event to those targets.

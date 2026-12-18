@@ -1,6 +1,6 @@
 {
     "workload": "videosite-polymer",
-    "commit": "05964baa5d8cfee0f5caf210ed387878380e9bae",
+    "commit": "eac484d8b53d3f48ecc66e47b380fd3a4c05e53d",
     "dirty": [],
     "built": true,
     "dist": "workloads/videosite-polymer/build/dist"
